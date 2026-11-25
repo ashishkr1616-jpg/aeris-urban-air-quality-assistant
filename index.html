@@ -1,0 +1,2023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#eef5ff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="application-name" content="Aeris Air Intelligence">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aeris">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Aeris — Live Air Intelligence &amp; Gen-AI Guidance</title>
+<style>
+:root{color-scheme:light;--bg:#edf4fc;--panel:rgba(255,255,255,.92);--line:#cbdcf0;--muted:#5d7188;--green:#087f8c;--ink:#142b42;--glow:#58d8c2}
+*{box-sizing:border-box}
+html{min-width:320px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-width:320px;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom);background:radial-gradient(ellipse at 12% 0%,rgba(67,190,190,.15),transparent 35%),radial-gradient(ellipse at 92% 8%,rgba(85,143,232,.12),transparent 32%),linear-gradient(180deg,#f3f8ff 0%,#edf4fc 48%,#f5f9ff 100%);color:var(--ink);font:15px Inter,system-ui,-apple-system,sans-serif}
+button,select,input,textarea{font:inherit}
+button{min-height:44px;touch-action:manipulation}
+header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:rgba(255,255,255,.82);border-bottom:1px solid #cbdcf0;backdrop-filter:blur(16px)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{background:linear-gradient(145deg,#d8f9f1,#dceaff);color:#087f8c;border:1px solid #bce7e3;border-radius:13px;padding:11px 13px;font-size:24px;line-height:1;box-shadow:0 0 24px rgba(49,190,176,.16)}
+.brand strong{font-size:21px;letter-spacing:.5px;color:#123f5d}
+.muted{color:var(--muted)}
+.green{color:var(--green)}
+.notice{margin:10px 18px 0;padding:11px 14px;background:linear-gradient(100deg,rgba(218,250,242,.92),rgba(226,239,255,.9));border:1px solid #bcdfe4;border-radius:10px;color:#235468;font-size:12px;line-height:1.5}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.install-btn,.ai-pill-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #b8d4e7;background:linear-gradient(130deg,#ecf9f7,#eaf2ff);color:#176078;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer;min-height:42px;font-size:13px}
+.ai-pill-btn.connected{background:linear-gradient(120deg,#087f8c,#2362aa);color:#fff;border-color:#087f8c}
+.install-btn[hidden]{display:none!important}
+.offline-banner{margin:10px 18px 0;padding:12px 14px;border:1px solid #c6e3cd;border-radius:12px;background:#eff9f1;color:#315b3d;font-size:12px;line-height:1.55}
+.offline-banner[hidden]{display:none!important}
+.offline-banner strong{display:block;font-size:12px;letter-spacing:.3px;margin-bottom:2px}
+.offline-banner.online-hint{background:#e8f6ec;border-color:#b9dfc3;color:#176b3b}
+
+nav{display:flex;gap:7px;overflow:auto;padding:12px 18px;border-bottom:1px solid #ccdaeb;position:sticky;top:0;z-index:50;background:rgba(246,250,255,.91);backdrop-filter:blur(16px);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+nav button,.secondary{white-space:nowrap;padding:10px 13px;border:1px solid #c6d8eb;border-radius:9px;background:rgba(255,255,255,.92);color:#244b68;cursor:pointer;font-weight:600}
+nav button{flex:0 0 auto;min-height:44px}
+nav button.active{background:linear-gradient(120deg,#087f8c,#2362aa);color:#fff;border-color:#087f8c;box-shadow:0 5px 18px rgba(14,119,153,.2)}
+nav button.active:hover{background:linear-gradient(120deg,#076c79,#1b5294)}
+.secondary:hover{background:#f1f9f3}
+
+main{max-width:1120px;margin:auto;padding:20px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.grid>*{min-width:0}
+.panel,.metric,.action{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 8px 28px rgba(20,54,91,.055);overflow-wrap:anywhere;backdrop-filter:blur(10px);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.metric{background:rgba(249,252,255,.94)}
+.panel:hover,.metric:hover,.action:hover{border-color:#a9c7e6;box-shadow:0 12px 32px rgba(20,54,91,.09)}
+.hero{background:linear-gradient(145deg,#e1f8f3,#f8fbff);border-color:#b9e2dc}
+h1{font-size:27px;margin:5px 0}
+h2{font-size:20px;margin:0 0 7px}
+h3{font-size:16px;margin:0 0 6px}
+.stat{font-size:28px;font-weight:800;margin:8px 0}
+.small{font-size:12px;line-height:1.45}
+.pill{font-size:10px;padding:5px 9px;border-radius:20px;background:#e4f5f4;color:#176978;font-weight:700;letter-spacing:.4px;display:inline-flex;align-items:center;gap:4px}
+.pill.warn{background:#fff4df;color:#8a5300}
+.pill.bad{background:#fdeaea;color:#9b1c1c}
+.btn{padding:11px 15px;border:0;border-radius:9px;background:linear-gradient(120deg,#087f8c,#176db0);color:#fff;font-weight:750;cursor:pointer;box-shadow:0 5px 16px rgba(8,127,140,.2)}
+.btn:hover{filter:brightness(.94)}
+.btn.ai-btn{background:linear-gradient(135deg,#146c43,#0f766e);color:#fff}
+.btn.ai-btn:hover{filter:brightness(1.06)}
+.btn:disabled,.secondary:disabled{opacity:.55;cursor:wait}
+.field{width:100%;min-width:0;min-height:44px;padding:10px;background:#fff;border:1px solid #c2d3e6;border-radius:8px;color:#183b28;font-size:15px}
+label{display:block;margin:12px 0 5px;font-size:12px;color:var(--muted);font-weight:600}
+.bar{height:8px;background:#e2eee5;border-radius:9px;overflow:hidden}
+.bar span{height:100%;display:block;background:#1b9b56;border-radius:9px;transition:width .25s ease}
+.stack{display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.action{background:#f8fcf9}
+input[type=range]{width:100%;min-height:32px;accent-color:#087f8c;touch-action:pan-y}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:7px;accent-color:#087f8c}
+footer{text-align:center;border-top:1px solid #d7e8dc;padding:18px;color:var(--muted);font-size:11px;margin-top:25px;line-height:1.6}
+svg{max-width:100%;height:auto}
+.panel a{color:#147a42;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #08a38f;outline-offset:3px}
+
+.live-controls{min-width:185px;flex:1 1 185px;max-width:270px}
+.live-controls label,.live-station-controls label{margin:0 0 5px}
+.live-actions{display:flex;gap:8px;flex-wrap:wrap}
+.live-station-panel{margin-bottom:12px;background:linear-gradient(145deg,#ffffff,#f4faf5)}
+.live-station-controls{display:grid;grid-template-columns:minmax(180px,320px) minmax(160px,1fr);gap:8px 14px;align-items:end;margin-top:12px}
+.live-station-controls label{grid-column:1}
+.live-station-controls select{grid-column:1;grid-row:2}
+.live-station-controls #liveStatus{grid-column:2;grid-row:2;align-self:center}
+.live-station-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.live-station-tools button{min-height:40px}
+.pollutant-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.section-intro{margin:14px 0 14px;padding:18px;border:1px solid #bfdae9;border-radius:16px;background:linear-gradient(120deg,rgba(218,248,243,.95),rgba(255,255,255,.95) 65%,rgba(224,237,255,.9));box-shadow:0 12px 34px rgba(18,78,112,.07)}
+.section-intro .eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#087f8c}
+.section-intro h2{font-size:21px;margin:7px 0 5px;line-height:1.25}
+.section-intro p{max-width:780px;margin:0;color:#526b5a;font-size:13px;line-height:1.6}
+.section-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 9px}
+.section-label h3{font-size:15px;margin:0}
+.section-label p{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.mini-label{font-size:10px;letter-spacing:.8px;color:#557361;font-weight:800}
+.forecast-panel{background:linear-gradient(145deg,#f0f8f2,#ffffff);border-color:#d0e6d5}
+.forecast-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:13px}
+.forecast-metric,.chart-wrap{background:#fff;border:1px solid #d7e8dc;border-radius:12px;padding:13px;min-width:0}
+.forecast-metric .value{font-size:25px;font-weight:800;margin:8px 0 3px;overflow-wrap:anywhere}
+.forecast-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:12px;margin-top:12px}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-axis{font-size:10px;fill:#647a6b}
+.chart-gridline{stroke:#dce9df;stroke-width:1;stroke-dasharray:4 5}
+.chart-line{fill:none;stroke:#16834a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart-dot{fill:#8dd5a5;stroke:#fff;stroke-width:2}
+.forecast-note,.refresh-meta{font-size:12px;color:#617568;line-height:1.55}
+.refresh-meta{margin-top:7px}
+.action-recommendation{border:1px solid #bddfe2;background:linear-gradient(140deg,#e7faf6,#fff);border-radius:14px;padding:16px}
+.action-recommendation h3{font-size:16px;margin:6px 0}
+.action-recommendation p{font-size:13px;line-height:1.65;color:#46604d;margin:8px 0}
+.action-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.action-tags span{background:#eaf6ed;border-radius:20px;padding:6px 9px;font-size:11px;color:#356447;font-weight:600}
+
+.ai-insight-box{margin-top:12px;padding:13px 14px;border-radius:11px;background:linear-gradient(130deg,#e9fbf8,#f1f6ff);border:1px solid #b9e0e2;font-size:13px;line-height:1.6;color:#1c4058}
+.ai-insight-box[hidden]{display:none}
+.ai-insight-box h4{margin:0 0 6px;font-size:13px;color:#145b35;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ai-insight-content p{margin:6px 0}
+.ai-insight-content ul{margin:6px 0;padding-left:18px}
+.ai-insight-content li{margin:3px 0}
+.ai-insight-content code{background:#dff1e5;padding:1px 5px;border-radius:4px;font-size:12px}
+
+.live-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;margin-bottom:12px;background:linear-gradient(110deg,#e4f8f4,#eaf2ff);border:1px solid #c1dfe6;border-radius:11px;font-size:12px;color:#214e62}
+.chat-wrap{min-height:180px;max-height:460px;overflow-y:auto;margin:14px 0;padding-right:4px}
+.chat{padding:11px 14px;border-radius:12px;background:#edf5fa;color:#244b62;font-size:13.5px;line-height:1.6;max-width:90%;margin:9px 0;overflow-wrap:anywhere}
+.chat.user{background:#ddf5f0;color:#174d54;margin-left:auto}
+.chat p{margin:5px 0}.chat p:first-child{margin-top:0}.chat p:last-child{margin-bottom:0}
+.chat ul{margin:6px 0;padding-left:18px}
+.chat code{background:#d7ecde;padding:1px 5px;border-radius:4px;font-size:12px}
+#chatform{display:flex;gap:8px;margin-top:12px;min-width:0}
+#chatform .field{flex:1 1 auto;width:0}
+#chatform .btn{flex:0 0 auto}
+
+.llm-config{border:1px solid #c7e3ce;background:#f7fcf8;border-radius:12px;padding:13px;margin-bottom:13px}
+.llm-config summary{cursor:pointer;font-weight:700;color:#145b35;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;list-style:none}
+.llm-config summary::-webkit-details-marker{display:none}
+.llm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.context-preview{margin-top:10px;background:#eff7f2;border:1px solid #cde5d4;border-radius:9px;padding:9px 12px;font-size:12px}
+.context-preview pre{margin:8px 0 0;white-space:pre-wrap;font-size:11px;color:#2e553d;max-height:180px;overflow:auto}
+
+.band-bar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:#e6f0e9;margin:10px 0}
+.band-bar span{height:100%;transition:width .3s ease}
+.station-table{display:grid;gap:8px;margin-top:10px}
+.station-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #dcebe0;border-radius:10px;background:#fbfefc;cursor:pointer;text-align:left;width:100%}
+.station-row:hover{background:#eef8f1;border-color:#a9d4b5}
+.history-list{display:grid;gap:8px;margin-top:10px}
+.history-item{padding:10px 12px;border:1px solid #d0deed;border-radius:10px;background:#f9fcff;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e7f6eb;color:#174c2b;border:1px solid #b9dfc3;border-radius:12px;padding:11px 15px;z-index:1000;font-size:12px;max-width:calc(100vw - 28px);box-shadow:0 10px 30px rgba(25,75,40,.16);transition:opacity .2s,transform .2s;font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-dialog{width:min(460px,calc(100vw - 24px));max-width:none;margin:auto;padding:0;border:1px solid #b9d8df;border-radius:18px;background:#f7fbff;color:var(--ink);box-shadow:0 24px 80px rgba(13,37,60,.28)}
+.mobile-dialog::backdrop{background:rgba(10,28,44,.52);backdrop-filter:blur(3px)}
+.mobile-dialog-inner{padding:19px}
+.mobile-dialog h2{margin:0;font-size:19px}
+.mobile-dialog p{font-size:13px;line-height:1.6;color:#496276}
+.mobile-dialog ol{padding-left:22px;line-height:1.65;font-size:13px;color:#244b68}
+.mobile-dialog li{margin:7px 0}
+.mobile-dialog-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.mobile-dialog-actions button{width:100%}
+
+@keyframes riseIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:riseIn .22s ease-out}
+.bar span{background:linear-gradient(90deg,#08a38f,#3f87ca)}
+
+@media(max-width:700px){
+  header{align-items:flex-start;padding:15px}
+  .header-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+  #connectionStatus{grid-column:1/-1}
+  .header-actions>button{width:100%;justify-content:center;font-size:12px;padding:9px 8px;white-space:normal;line-height:1.2}
+  nav{padding:9px 12px;gap:6px;background:rgba(255,255,255,.98);scroll-snap-type:x proximity}
+  nav button{scroll-snap-align:start}
+  nav button{padding:10px 12px;font-size:12px}
+  main{padding:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .hero{grid-column:1/-1}
+  .panel,.metric,.action{padding:13px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  .stat{font-size:23px}
+  .row{gap:8px}
+  .row>*{min-width:0}
+  .notice,.offline-banner{margin:9px 12px 0;font-size:11px}
+  .live-controls{max-width:none;flex:1 1 100%}
+  .live-actions{width:100%}
+  .live-actions button{flex:1}
+  .live-station-controls{grid-template-columns:1fr}
+  .live-station-controls label,.live-station-controls select,.live-station-controls #liveStatus{grid-column:1;grid-row:auto}
+  .pollutant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .live-station-panel .row{align-items:flex-start}
+  .section-intro{padding:15px;margin-top:12px}
+  .section-intro h2{font-size:19px}
+  .forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .forecast-layout{grid-template-columns:1fr}
+  .section-label{align-items:flex-start}
+  .live-station-tools{width:100%}
+  .live-station-tools button{flex:1}
+  .forecast-metric .value{font-size:22px}
+  .field{font-size:16px}
+  #chatform .btn{min-width:76px}
+}
+@media(max-width:380px){
+  header{padding:13px}
+  .brand strong{font-size:18px}
+  .logo{padding:9px}
+  main{padding:11px}
+  .grid{gap:8px}
+  .panel,.metric,.action{padding:11px}
+  .stat{font-size:21px}
+  nav button{font-size:11px;padding:9px 10px}
+  .forecast-grid{gap:8px}
+  .forecast-metric{padding:10px}
+  .forecast-metric .value{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(display-mode:standalone){header{padding-top:calc(14px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✳</div><div><strong>Aeris Air Intelligence</strong><div class="small muted">LIVE CITY SIGNALS · HUMAN + AI</div></div></div>
+ <div class="header-actions">
+  <div class="small green" id="connectionStatus">● CONNECTING TO LIVE DATA<br><span class="muted">CPCB STATIONS · INDIA</span></div>
+  <button class="ai-pill-btn" id="aiHeaderPill" type="button" onclick="go('copilot')">⚙ Connect LLM</button>
+  <button class="install-btn" id="installBtn" type="button" aria-label="Use Aeris on mobile or install it">📱 Use on mobile</button>
+ </div>
+</header>
+<div class="notice"><b>AERIS · LIVE CITY INTELLIGENCE</b> — Observed CPCB station readings, OpenStreetMap geocoding and live road routes, personal scenario tools, community tracking, and your connected AI copilot. Comparative scores are illustrative; station data is not a route-wide exposure measurement.</div>
+<div class="offline-banner" id="offlineBanner" hidden role="status" aria-live="polite"><strong id="offlineTitle">OFFLINE MODE · SAVED READINGS</strong><span id="offlineDetail">Aeris can show the last station readings saved on this device.</span></div>
+<nav id="nav">
+ <button class="active" data-page="home">◈ Intelligence Hub</button>
+ <button data-page="exposure">◎ Exposure Twin</button>
+ <button data-page="routes">⌁ Clean-Air Routes</button>
+ <button data-page="simulator">◇ What-If Lab</button>
+ <button data-page="copilot">✳ AI Copilot</button>
+ <button data-page="impact">♧ Impact Ledger</button>
+ <button data-page="community">⌂ Community</button>
+</nav>
+<main>
+
+<!-- TAB 1: INTELLIGENCE HUB -->
+<section class="page active" id="home">
+ <div class="section-intro">
+  <div class="eyebrow">AERIS · LIVE ENVIRONMENTAL INTELLIGENCE</div>
+  <h2>Live air signals. Clear next steps.</h2>
+  <p>Observed CPCB station sub-indices flow into your personal air dashboard, route planner, scenario lab, community network, and AI copilot. No forecast-model measurements are mixed into the live reading.</p>
+ </div>
+ <div class="row" style="flex-wrap:wrap;margin-bottom:12px;align-items:flex-end">
+  <div><div class="small green">YOUR LOCAL AIR PICTURE</div><h1>Know your air. Plan your day.</h1><div class="muted small">Choose a city/locality or use device GPS to find the closest CPCB monitoring stations.</div></div>
+  <div class="live-controls">
+   <label for="location">City / area</label>
+   <select class="field" id="location">
+    <option>New Delhi</option><option>Dwarka</option><option>Rohini</option><option>Chhattarpur</option><option>Connaught Place</option><option>Gurugram</option><option>Noida</option>
+    <option>Mumbai</option><option>Bengaluru</option><option>Chennai</option><option>Kolkata</option><option>Hyderabad</option><option>Pune</option><option>Ahmedabad</option><option>Jaipur</option><option>Lucknow</option><option>Chandigarh</option>
+   </select>
+  </div>
+  <div class="live-actions"><button class="secondary" id="locateBtn" type="button">◎ Use my location</button><button class="btn" id="refreshBtn" type="button">↻ Refresh</button></div>
+ </div>
+
+ <div class="panel live-station-panel">
+  <div class="row" style="flex-wrap:wrap">
+   <div><b id="stationTitle">Finding CPCB monitoring stations…</b><div class="small muted" id="stationMeta">Live station readings will appear here.</div></div>
+   <span class="pill" id="liveBadge">CONNECTING</span>
+  </div>
+  <div class="live-station-controls">
+   <label for="station">Monitoring station</label>
+   <select class="field" id="station" disabled><option>Loading stations…</option></select>
+   <div class="small muted" id="liveStatus" role="status" aria-live="polite">Connecting to the CPCB station feed…</div>
+  </div>
+  <div class="row" style="flex-wrap:wrap;margin-top:12px">
+   <div class="live-station-tools">
+    <button class="secondary" id="shareBtn" type="button">↗ Share reading</button>
+    <button class="secondary" id="exportBtn" type="button">↓ Export CSV</button>
+    <button class="secondary" id="hubLogBtn" type="button">✓ Log to Ledger</button>
+   </div>
+   <div class="refresh-meta" id="lastRefresh">Last checked: waiting for first update</div>
+  </div>
+ </div>
+
+ <div class="section-label"><div><h3>Current CPCB station readings</h3><p>Ground-level CPCB National AQI and pollutant sub-indices (0–500 scale) for the selected station.</p></div><span class="pill">OBSERVED CPCB DATA</span></div>
+ <div class="grid" style="margin-top:10px">
+  <div class="panel hero">
+   <div class="row"><div class="small muted">CPCB NATIONAL AQI · SELECTED STATION</div><span class="pill" id="aqiMainPollutant">Main: —</span></div>
+   <div class="row"><div class="stat" id="aqi" style="font-size:56px;color:#91a4b9">—</div><div><b id="aqiCategory" style="color:#91a4b9">Awaiting data</b><div class="small muted">India CPCB scale</div></div></div>
+   <div class="bar"><span id="aqiBar" style="width:0%;background:#91a4b9"></span></div>
+   <div class="small muted" id="aqiReadingMeta" style="margin-top:12px">No station reading loaded yet.</div>
+  </div>
+  <div class="metric"><div class="small muted">PM2.5 SUB-INDEX</div><div class="stat"><span id="pm25">—</span></div><div class="small muted" id="pm25Range">CPCB sub-index (avg)</div></div>
+  <div class="metric"><div class="small muted">PM10 SUB-INDEX</div><div class="stat"><span id="pm10">—</span></div><div class="small muted" id="pm10Range">CPCB sub-index (avg)</div></div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row"><b>Other measured pollutants (CPCB Sub-Indices)</b><span class="pill">CPCB MONITOR FEED</span></div>
+  <div class="grid pollutant-grid" style="margin-top:12px">
+   <div class="metric"><div class="small muted">NO₂</div><div class="stat"><span id="no2">—</span></div><div class="small muted" id="no2Range">Sub-index</div></div>
+   <div class="metric"><div class="small muted">SO₂</div><div class="stat"><span id="so2">—</span></div><div class="small muted" id="so2Range">Sub-index</div></div>
+   <div class="metric"><div class="small muted">OZONE (O₃)</div><div class="stat"><span id="o3">—</span></div><div class="small muted" id="o3Range">Sub-index</div></div>
+   <div class="metric"><div class="small muted">CO</div><div class="stat"><span id="co">—</span></div><div class="small muted" id="coRange">Sub-index</div></div>
+   <div class="metric"><div class="small muted">NH₃</div><div class="stat"><span id="nh3">—</span></div><div class="small muted" id="nh3Range">Sub-index</div></div>
+  </div>
+  <div class="small muted" style="margin-top:10px">CPCB's India API reports each pollutant's hourly sub-index (min / avg / max); AQI equals the highest average sub-index when criteria are met. A dash means the station did not report that pollutant.</div>
+ </div>
+
+ <div class="panel" style="margin-top:14px;background:linear-gradient(120deg,#e7f7f3,#f7faff)">
+  <div class="row" style="flex-wrap:wrap"><div><div class="mini-label">SIGNAL QUALITY</div><h3 style="margin:5px 0">Ground station first</h3><div class="small muted">Only reported CPCB readings appear as measurements. The AI can explain the selected station and your saved actions, but generated text is advice—not sensor data.</div></div><span class="pill">OBSERVED · NO FORECAST MODEL</span></div>
+ </div>
+
+ <div class="section-label"><div><h3>What should I do now?</h3><p>Live station guidance + on-demand Gen-AI briefing.</p></div><span class="pill">PRACTICAL + GEN-AI GUIDANCE</span></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:0">
+  <div class="action-recommendation">
+   <div class="mini-label">YOUR LIVE AIR ACTION PLAN</div>
+   <h3 id="guidanceTitle">Waiting for station data</h3>
+   <p id="dailyBriefing">Load a station reading to receive live category-based guidance.</p>
+   <div class="action-tags"><span id="guidanceTag1">Check local AQI</span><span id="guidanceTag2">Plan outdoor activity</span><span id="guidanceTag3">Protect sensitive groups</span></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn ai-btn" id="hubAiBtn" type="button">✨ Generate Live AI Briefing</button>
+    <button class="secondary" type="button" onclick="go('copilot')">Ask AI Copilot →</button>
+   </div>
+   <div class="ai-insight-box" id="hubAiOutput" hidden></div>
+  </div>
+  <div class="panel">
+   <b>Data freshness &amp; sources</b>
+   <div class="stack" style="margin-top:13px">
+    <div><div class="row small"><span>Air-quality feed</span><b id="airFreshness">Waiting</b></div><div class="small muted" id="airSourceTime">CPCB station readings via India API</div></div>
+    <div><div class="row small"><span>Routing &amp; geocoding</span><b>On demand</b></div><div class="small muted">OpenStreetMap Photon + OSRM public services</div></div>
+    <div><div class="row small"><span>AI advice</span><b>When connected</b></div><div class="small muted">Your chosen provider; keys stay in this tab's memory</div></div>
+   </div>
+   <p class="small muted" style="margin-top:12px">CPCB notes field instruments may occasionally show abnormal values. Station readings are informational, not medical advice. No concentration forecast is generated.</p>
+   <p class="small"><a href="https://data.gov.in/resource/real-time-air-quality-index-various-locations" target="_blank" rel="noopener">data.gov.in CPCB</a> · <a href="https://api.dharun.dev/docs/air-quality" target="_blank" rel="noopener">India API docs</a> · <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon geocoder</a> · <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM routing</a></p>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row"><b>Explore live tools across tabs</b><span class="pill">ALL TABS LIVE</span></div>
+  <div class="grid" style="margin-top:12px">
+   <button class="action" type="button" onclick="go('routes')" style="text-align:left;color:var(--ink);cursor:pointer"><b>⌁ Live Clean-Air Route</b><div class="small muted">Real OSRM route + origin &amp; destination CPCB stations</div></button>
+   <button class="action" type="button" onclick="go('exposure')" style="text-align:left;color:var(--ink);cursor:pointer"><b>◎ Relative Exposure Twin</b><div class="small muted">Explore daily choices on a CPCB AQI-hours index</div></button>
+   <button class="action" type="button" onclick="go('community')" style="text-align:left;color:var(--ink);cursor:pointer"><b>⌂ Live City Network</b><div class="small muted">Compare every reporting station in your city</div></button>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <b>Today's action checklist</b>
+  <div class="grid" id="checklist" style="margin-top:12px">
+   <label class="action"><input type="checkbox" data-check="0"> Check outdoor conditions before exercise</label>
+   <label class="action"><input type="checkbox" data-check="1"> Avoid indoor smoke and incense</label>
+   <label class="action"><input type="checkbox" data-check="2"> Plan a shared or public transport journey</label>
+   <label class="action"><input type="checkbox" data-check="3"> Check purifier filter condition</label>
+  </div>
+  <div class="small muted" id="progress" style="margin-top:8px">0 of 4 actions completed</div>
+ </div>
+</section>
+
+<!-- TAB 2: EXPOSURE TWIN -->
+<section class="page" id="exposure">
+ <h2>My Exposure Twin <span class="pill">LIVE CPCB · RELATIVE SCENARIO</span></h2>
+ <p class="muted small">Compare your time and mitigation choices using the selected station's CPCB AQI as a relative anchor. This AQI-hours index is illustrative; it is not a concentration, inhaled dose, or medical estimate.</p>
+ <div class="live-strip" id="expLiveBanner">Waiting for observed CPCB station AQI…</div>
+
+ <div class="grid">
+  <div class="metric"><div class="small muted">HOME SCENARIO</div><div class="stat" id="expHomeConc">—</div><div class="small muted" id="expHomeHoursLabel">8 h/day · illustrative factor</div></div>
+  <div class="metric"><div class="small muted">COMMUTE SCENARIO</div><div class="stat" id="expCommuteConc">—</div><div class="small muted" id="expCommuteHoursLabel">2 h/day · illustrative factor</div></div>
+  <div class="metric"><div class="small muted">WORK / SCHOOL SCENARIO</div><div class="stat" id="expWorkConc">—</div><div class="small muted" id="expWorkHoursLabel">9 h/day · illustrative factor</div></div>
+  <div class="metric"><div class="small muted">OUTDOOR SCENARIO</div><div class="stat" id="expOutdoorConc">—</div><div class="small muted" id="expOutdoorHoursLabel">3 h/day · selected station AQI</div></div>
+ </div>
+
+ <div class="grid" style="margin-top:12px">
+  <div class="panel hero">
+   <div class="small muted">DAILY RELATIVE AQI·H INDEX</div>
+   <div class="stat" id="expDailyPm25">—</div>
+   <div class="small" id="expWhoRatio">Awaiting observed station AQI…</div>
+  </div>
+  <div class="metric">
+    <div class="small muted">SCENARIO INDEX CHANGE</div>
+   <div class="stat green" id="expSavedPct">—</div>
+    <div class="small muted">relative to unmitigated station AQI</div>
+  </div>
+  <div class="metric">
+    <div class="small muted">CURRENT STATION SIGNAL</div>
+   <div class="stat green" id="expCleanWindow" style="font-size:21px">—</div>
+    <div class="small muted" id="expCleanWindowSub">Observed AQI category</div>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <b>Live Exposure Contribution Breakdown</b>
+  <p class="small muted">Relative share of this illustrative AQI-hours scenario across environments; filter and travel factors are user-facing assumptions.</p>
+  <div class="stack">
+   <div><div class="row small"><span>Outdoor commute</span><b id="expPctCommute">—%</b></div><div class="bar"><span id="expBarCommute" style="width:0%;background:#efaa58"></span></div></div>
+   <div><div class="row small"><span>Indoor workplace / school</span><b id="expPctWork">—%</b></div><div class="bar"><span id="expBarWork" style="width:0%;background:#55b9aa"></span></div></div>
+   <div><div class="row small"><span>Home environment</span><b id="expPctHome">—%</b></div><div class="bar"><span id="expBarHome" style="width:0%;background:#7b9de0"></span></div></div>
+   <div><div class="row small"><span>Direct outdoor activity</span><b id="expPctOutdoor">—%</b></div><div class="bar"><span id="expBarOutdoor" style="width:0%;background:#d96b6b"></span></div></div>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <b>Personalise your daily profile</b>
+  <div class="grid" style="margin-top:8px">
+   <div>
+    <label for="outdoor">Outdoor activity (hours/day): <b class="green" id="outval">2 hours</b></label>
+    <input id="outdoor" type="range" min="0" max="8" value="2">
+   </div>
+   <div>
+    <label for="expCommuteHours">Commute duration (hours/day): <b class="green" id="expCommuteVal">2 hours</b></label>
+    <input id="expCommuteHours" type="range" min="0" max="6" step="0.5" value="2">
+   </div>
+   <div>
+    <label for="expWorkHours">Workplace / school (hours/day): <b class="green" id="expWorkVal">8 hours</b></label>
+    <input id="expWorkHours" type="range" min="0" max="12" value="8">
+   </div>
+  </div>
+  <div class="grid" style="margin-top:6px">
+   <div>
+    <label for="filtration">Home air filtration</label>
+    <select class="field" id="filtration">
+     <option value="none">No air purifier (open/leaky)</option>
+     <option value="basic">Basic filtration / closed AC</option>
+     <option value="hepa" selected>Appropriately sized HEPA purifier</option>
+    </select>
+   </div>
+   <div>
+    <label for="expCommuteMode">Primary commute mode</label>
+    <select class="field" id="expCommuteMode">
+     <option value="metro">AC Metro / Enclosed Rail</option>
+     <option value="car_ac">Car / Cab (AC recirculate)</option>
+     <option value="car_open">Car / Auto (windows open)</option>
+     <option value="bike_walk">Walking / Two-wheeler (open road)</option>
+    </select>
+   </div>
+   <div>
+    <label for="expWorkFiltration">Workplace / school air</label>
+    <select class="field" id="expWorkFiltration">
+     <option value="none">Natural ventilation only</option>
+     <option value="basic" selected>Central HVAC / basic filter</option>
+     <option value="hepa">HEPA-filtered indoor space</option>
+    </select>
+   </div>
+  </div>
+  <p class="small muted" id="profileResult" style="margin-top:12px">Adjust a slider or dropdown to recalculate a comparative index from the selected station AQI.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+   <button class="btn ai-btn" id="expAiBtn" type="button">✨ AI Exposure &amp; Ventilation Coach</button>
+  </div>
+  <div class="ai-insight-box" id="expAiOutput" hidden></div>
+ </div>
+</section>
+
+<!-- TAB 3: CLEAN-AIR ROUTES -->
+<section class="page" id="routes">
+ <h2>Clean-Air Navigator <span class="pill">OPEN MAPS · LIVE CPCB ANCHORS</span></h2>
+ <p class="muted small">Uses free OpenStreetMap geocoding and road routing, then checks nearby CPCB stations at each endpoint. Travel mode scores are comparative scenarios, not measured corridor exposure or transit timetables.</p>
+ <div class="panel">
+  <div class="grid">
+   <div>
+    <label for="from">Starting point</label>
+    <input class="field" id="from" value="Chhattarpur, New Delhi" placeholder="Enter start area or landmark">
+   </div>
+   <div>
+    <label for="to">Destination</label>
+    <input class="field" id="to" value="Bhikaji Cama Place, New Delhi" placeholder="Enter destination">
+   </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+   <button class="btn" id="routeCompareBtn" type="button">Compare live routes →</button>
+   <button class="secondary" id="routeUseGpsBtn" type="button">◎ Use my GPS as Start</button>
+   <button class="secondary" id="routePresetBtn" type="button">↺ City sample route</button>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px" id="routeMapPanel">
+  <div class="row" style="flex-wrap:wrap;margin-bottom:8px">
+   <b>Live Corridor Map &amp; Nearby CPCB Monitors</b>
+   <span class="pill" id="routeCorridorBadge">READY</span>
+  </div>
+  <svg id="routeSvg" viewBox="0 0 640 240" width="100%" role="img" aria-label="Live route corridor map and CPCB monitoring stations" style="background:#f5fbf7;border:1px solid #d7e8dc;border-radius:10px">
+   <text x="320" y="120" text-anchor="middle" fill="#617568" font-size="13">Loading live corridor route and nearest CPCB monitoring stations…</text>
+  </svg>
+  <p class="small muted" id="routeMsg" style="margin:10px 0 0">Fetching live route geometry and origin/destination CPCB stations…</p>
+ </div>
+
+ <div class="grid" id="routeResults" style="margin-top:12px"></div>
+
+ <div class="panel" style="margin-top:12px">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button class="secondary" id="logRouteBtn" type="button">✓ Log clean metro/carpool trip to Ledger</button>
+   <button class="btn ai-btn" id="routeAiBtn" type="button">✨ AI Route &amp; Departure Advice</button>
+  </div>
+  <div class="ai-insight-box" id="routeAiOutput" hidden></div>
+ </div>
+</section>
+
+<!-- TAB 4: WHAT-IF LAB -->
+<section class="page" id="simulator">
+ <h2>What-If Pollution Lab <span class="pill">OBSERVED AQI · SCENARIO MATH</span></h2>
+ <p class="muted small">Explore illustrative monthly CO₂ and relative AQI-hours changes using the selected station's observed AQI. Emission and behavior factors are assumptions, not measured outcomes.</p>
+ <div class="live-strip" id="simLiveBaseline">Waiting for live city baseline…</div>
+
+ <div class="panel">
+  <label for="scenario">Choose a scenario</label>
+  <select id="scenario" class="field">
+   <option value="metro">Replace solo car commute with metro / rail</option>
+   <option value="pool">Replace solo car commute with carpool</option>
+   <option value="wfh">Work from home / remote days on high-AQI days</option>
+   <option value="ev">Switch petrol commute to electric vehicle / e-bus</option>
+   <option value="energy">Reduce household electricity use (2 kWh/day)</option>
+   <option value="waste">Eliminate open leaf/waste burning</option>
+  </select>
+  <label for="days">Number of days per month: <b class="green" id="daysval">20 days</b></label>
+  <input id="days" type="range" min="1" max="30" value="20">
+  <label for="distance">One-way journey distance (km): <b class="green" id="distval">15 km</b></label>
+  <input id="distance" type="range" min="1" max="50" value="15">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" id="simRunBtn" type="button">Run live-calibrated simulation →</button>
+   <button class="secondary" id="simCommitBtn" type="button">＋ Commit to Impact Ledger</button>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="small muted">ILLUSTRATIVE SCENARIO RESULT</div>
+  <div class="stat green" id="co2">36 kg</div>
+  <div class="small muted">Estimated CO₂ avoided per month</div>
+  <div class="grid" style="margin-top:12px">
+   <div class="metric"><div class="small muted">DAYS / MONTH</div><div class="stat" id="simActions">20</div></div>
+   <div class="metric"><div class="small muted">FOCUS</div><div class="stat" id="simType">Travel</div></div>
+    <div class="metric"><div class="small muted">RELATIVE AQI·H INDEX SHIFT</div><div class="stat green" id="simExposureSaved">—</div><div class="small muted">illustrative index points / month</div></div>
+  </div>
+  <p class="small muted" id="simExplanation" style="margin-top:12px">Loading live pollutant relevance…</p>
+  <div style="margin-top:10px">
+   <button class="btn ai-btn" id="simAiBtn" type="button">✨ AI High-Impact Action Analysis</button>
+  </div>
+  <div class="ai-insight-box" id="simAiOutput" hidden></div>
+ </div>
+</section>
+
+<!-- TAB 5: AI COPILOT -->
+<section class="page" id="copilot">
+ <h2>Air Quality Assistant Copilot <span class="pill" id="copilotModeBadge">OBSERVED DATA + AI</span></h2>
+ <p class="muted small">Conversational Gen-AI grounded in observed CPCB readings and the choices you make in Exposure Twin, Clean-Air Routes, What-If Lab, Impact Ledger, and Community. AI outputs are generated advice, never measurements.</p>
+
+ <details class="llm-config" id="llmConfigDetails" open>
+  <summary>
+   <span>🔌 Connect your AI model <span class="small muted" id="llmSummaryText">(Gemini free-tier option is selected by default; your own key is required)</span></span>
+   <span class="pill" id="llmBadge">SETUP NEEDED</span>
+  </summary>
+  <div class="llm-grid">
+   <div>
+    <label for="llmProvider">LLM Provider</label>
+    <select class="field" id="llmProvider">
+      <option value="gemini">Gemini 3.8 Flash — free-tier option (key required)</option>
+      <option value="openrouter">OpenRouter free router (key required; provider varies)</option>
+      <option value="groq">Groq (account key; availability varies)</option>
+      <option value="openai">OpenAI (account key)</option>
+      <option value="anthropic">Anthropic Claude (account key)</option>
+      <option value="ollama">Local Ollama / Custom OpenAI-compatible</option>
+    </select>
+   </div>
+   <div>
+    <label for="llmModel">Model Name</label>
+    <input class="field" id="llmModel" value="gemini-3.8-flash" placeholder="e.g. gemini-3.8-flash">
+   </div>
+   <div id="llmEndpointWrap" hidden>
+    <label for="llmEndpoint">Endpoint URL</label>
+    <input class="field" id="llmEndpoint" value="http://localhost:11434/v1/chat/completions" placeholder="http://localhost:11434/v1/chat/completions">
+   </div>
+   <div id="llmKeyWrap">
+    <label for="llmKey">Provider API key (kept in this tab's memory only)</label>
+    <div style="display:flex;gap:6px">
+     <input class="field" id="llmKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your own API key…">
+     <button class="secondary" id="llmToggleKeyBtn" type="button" style="min-width:62px">Show</button>
+    </div>
+   </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+   <button class="btn" id="llmTestBtn" type="button">Save in this tab &amp; Test AI</button>
+   <button class="secondary" id="llmClearBtn" type="button">Clear Key</button>
+   <span class="small muted" id="llmStatusMsg">Your key is not saved in app storage. Prompts and the displayed live summary go to the selected AI provider when you use it.</span>
+  </div>
+   <p class="small muted" style="margin:10px 0 0">Free AI setup: Gemini 3.8 Flash is selected by default. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Create your Gemini key</a> · <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">check usage</a>. OpenRouter <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">manage keys</a> · <a href="https://openrouter.ai/activity" target="_blank" rel="noopener noreferrer">activity</a> is an alternative. Live CPCB, Photon, and OSRM features need no AI key. AI free quotas can change.</p>
+  <p class="small muted" style="margin:7px 0 0">Gemini free-tier prompts may be used by Google to improve its products. OpenRouter's free router may send prompts to different model providers. Avoid entering private information; review the provider terms before connecting.</p>
+  <details class="context-preview">
+    <summary style="font-size:12px;color:#28546b">📡 Inspect observed CPCB data and app context sent to AI</summary>
+   <pre id="llmContextPreview">Loading live telemetry context…</pre>
+  </details>
+ </details>
+
+ <div class="panel">
+  <div class="row" style="flex-wrap:wrap">
+   <b>✳ Air Quality Intelligence Copilot</b>
+   <div style="display:flex;gap:8px;align-items:center">
+    <span class="pill" id="chatLiveTag">LIVE CONTEXT READY</span>
+    <button class="secondary" id="chatResetBtn" type="button" style="min-height:36px;padding:6px 10px;font-size:12px">Clear chat</button>
+   </div>
+  </div>
+  <div class="chat-wrap" id="chatbox">
+    <div class="chat">Hello! I can explain the selected CPCB station reading and help compare your route, exposure scenario, ledger, or community actions. Connect an AI provider above for generated responses, or ask now for a local rule-based answer.</div>
+  </div>
+  <div class="row" style="flex-wrap:wrap;justify-content:flex-start" id="quickPrompts">
+    <button class="secondary" type="button" onclick="ask('Given the current observed CPCB AQI, what precautions should children or older adults take?')">Outdoor safety now</button>
+    <button class="secondary" type="button" onclick="ask('Explain what the latest station reading can and cannot tell me about outdoor activity today.')">Understand this reading</button>
+   <button class="secondary" type="button" onclick="ask('Analyze the dominant pollutants at my selected CPCB station and recommend the highest-impact protective steps.')">Analyze live pollutants</button>
+    <button class="secondary" type="button" onclick="ask('Compare my route modes and current endpoint station AQI readings. Explain the limits of the comparison.')">Advise on my commute</button>
+  </div>
+  <form id="chatform">
+    <input class="field" id="question" placeholder="Ask about observed air readings, routes, or clean-air actions…" autocomplete="off">
+   <button class="btn" id="chatSendBtn" type="submit">Send</button>
+  </form>
+ </div>
+</section>
+
+<!-- TAB 6: IMPACT LEDGER -->
+<section class="page" id="impact">
+ <h2>My Green Impact Ledger <span class="pill">PERSISTENT + LIVE AQI TRACKING</span></h2>
+ <p class="muted small">Tracks your verified checklist actions, committed What-If reductions, clean commutes, and timestamped live CPCB station check-ins.</p>
+ <div class="grid">
+  <div class="metric"><div class="small muted">CO₂ AVOIDED</div><div class="stat green" id="totalco2">0 kg</div></div>
+  <div class="metric"><div class="small muted">TRIPS CHANGED</div><div class="stat" id="trips">0</div></div>
+  <div class="metric"><div class="small muted">CHECKLIST DONE</div><div class="stat" id="done">0</div></div>
+  <div class="metric"><div class="small muted">ENERGY SAVED</div><div class="stat" id="energySaved">0 kWh</div></div>
+   <div class="metric"><div class="small muted">RELATIVE AQI·H INDEX POINTS</div><div class="stat green" id="exposureAvoided">0</div></div>
+ </div>
+
+  <p class="small muted" id="legacyLedgerNote" hidden style="margin:8px 2px">Older exposure totals are preserved in the exported legacy field and excluded from this relative AQI-hours index.</p>
+
+  <div class="panel" style="margin-top:12px">
+  <b>Your environmental progress</b>
+  <div class="row small" style="margin-top:12px"><span>Daily clean-air checklist</span><b id="impactProgress">0%</b></div>
+  <div class="bar" style="margin-top:8px"><span id="impactBar" style="width:0%"></span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" id="logCheckinBtn" type="button">✓ Log current live AQI check-in</button>
+   <button class="secondary" type="button" onclick="go('simulator')">Add What-If scenario →</button>
+   <button class="secondary" id="exportLedgerBtn" type="button">↓ Export Ledger JSON</button>
+   <button class="secondary" id="resetLedgerBtn" type="button">Reset Ledger</button>
+   <button class="btn ai-btn" id="impactAiBtn" type="button">✨ AI Progress Coach</button>
+  </div>
+  <div class="ai-insight-box" id="impactAiOutput" hidden></div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row"><b>Live AQI Check-ins &amp; Committed Actions</b><span class="pill" id="ledgerCountBadge">0 entries</span></div>
+  <div class="history-list" id="ledgerHistory"></div>
+ </div>
+</section>
+
+<!-- TAB 7: COMMUNITY -->
+<section class="page" id="community">
+ <h2>Community Clean-Air Network <span class="pill">LIVE CITY STATION NETWORK</span></h2>
+ <p class="muted small">Live city-wide CPCB monitoring observations, hotspot comparison, context-aware neighbourhood challenges, and community action logging.</p>
+
+ <div class="grid">
+  <div class="metric"><div class="small muted">ACTIVE CPCB STATIONS</div><div class="stat" id="commStationCount">—</div><div class="small muted" id="commCityLabel">Selected city</div></div>
+  <div class="metric"><div class="small muted">CITY MEAN AQI (LIVE)</div><div class="stat" id="commMeanAqi">—</div><div class="small muted" id="commMeanCat">Across reporting monitors</div></div>
+  <div class="metric"><div class="small muted">CLEANEST MONITOR</div><div class="stat green" id="commBestAqi" style="font-size:24px">—</div><div class="small muted" id="commBestStation">—</div></div>
+  <div class="metric"><div class="small muted">HIGHEST MONITOR</div><div class="stat" id="commWorstAqi" style="font-size:24px">—</div><div class="small muted" id="commWorstStation">—</div></div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row"><b>Live City AQI Band Distribution</b><span class="pill" id="commBandSummary">Awaiting data</span></div>
+  <div class="band-bar" id="commBandBar"></div>
+  <div class="small muted" id="commBandLegend">Loading live station distribution across your city…</div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row" style="flex-wrap:wrap">
+   <div><b>Live City Station Hotspots &amp; Clean Pockets</b><div class="small muted">Click any station below to inspect its full readings on the Intelligence Hub.</div></div>
+   <button class="btn ai-btn" id="commAiBtn" type="button">✨ AI RWA / School Advisory Draft</button>
+  </div>
+  <div class="ai-insight-box" id="commAiOutput" hidden></div>
+  <div class="station-table" id="commStationList"></div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="row"><b>Neighbourhood action challenges</b><span class="pill" id="commJoinedCount">0 joined</span></div>
+  <div id="commChallenges" class="stack" style="margin-top:12px"></div>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <b>Log a local clean-air observation or action</b>
+  <p class="small muted">Saved locally with today's live city AQI &amp; timestamp so RWAs/schools can track local dust, burning, or mobility actions alongside station trends.</p>
+  <form id="commLogForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+   <input class="field" id="commNoteInput" style="flex:1 1 260px" placeholder="e.g. Reported uncovered construction dust near metro gate / Organized school carpool" autocomplete="off">
+   <button class="btn" type="submit">Log Observation</button>
+  </form>
+  <div class="history-list" id="commNotesList"></div>
+ </div>
+</section>
+
+</main>
+<footer>AERIS · LIVE CPCB OBSERVATIONS + OPENSTREETMAP + GEN-AI<br>Scenario indices are illustrative. Follow official air-quality alerts and seek professional medical advice when needed.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="mobile-dialog" id="mobileUseDialog" aria-labelledby="mobileUseTitle">
+ <div class="mobile-dialog-inner">
+  <div class="row"><h2 id="mobileUseTitle">Use Aeris on your phone</h2><button class="secondary" id="closeMobileDialog" type="button">Close</button></div>
+  <p>Aeris adapts to your phone screen. Open this same site on your phone, then add it to your home screen for an app-like shortcut.</p>
+  <ol>
+   <li><strong>iPhone or iPad:</strong> open the site in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+   <li><strong>Android:</strong> open the site in Chrome, tap the menu <strong>⋮</strong>, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+  </ol>
+  <p class="small muted">Swipe the tab strip sideways to reach all seven sections.</p>
+  <div class="mobile-dialog-actions"><button class="btn" id="copyMobileLink" type="button">Copy app link for my phone</button></div>
+ </div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderMarkdown(md){
+ const safe=escapeHtml(md||'');
+ const lines=safe.split(/\r?\n/);
+ let html='',inList=false;
+ const fmtInline=t=>t
+  .replace(/`([^`]+)`/g,'<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+ for(const rawLine of lines){
+  const line=rawLine.trim();
+  if(/^[-*]\s+/.test(line)||/^\d+\.\s+/.test(line)){
+   if(!inList){html+='<ul>';inList=true;}
+   html+='<li>'+fmtInline(line.replace(/^([-*]|\d+\.)\s+/,'').trim())+'</li>';
+  }else{
+   if(inList){html+='</ul>';inList=false;}
+   if(!line)continue;
+   if(/^#{1,4}\s+/.test(line))html+='<p><strong>'+fmtInline(line.replace(/^#{1,4}\s+/,''))+'</strong></p>';
+   else html+='<p>'+fmtInline(line)+'</p>';
+  }
+ }
+ if(inList)html+='</ul>';
+ return html||'<p>'+fmtInline(safe)+'</p>';
+}
+
+// ---------------------------------------------------------------------------
+// OFFLINE STORAGE & PWA INSTALL
+// ---------------------------------------------------------------------------
+const AERIS_DB_NAME='aeris-offline-v1';
+const AERIS_DB_STORE='snapshots';
+let aerisDbPromise=null;
+function aerisSlug(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'unknown'}
+function currentLiveContext(){
+ if(typeof userCoordinates!=='undefined'&&userCoordinates)return 'geo';
+ return 'city:'+aerisSlug($('location')?.value||'New Delhi');
+}
+function activeOfflineContext(){
+ try{if(!navigator.onLine){const last=localStorage.getItem('aeris:last-context');if(last)return last;}}catch(_){}
+ return currentLiveContext();
+}
+function openAerisDb(){
+ if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB unavailable'));
+ if(!aerisDbPromise){aerisDbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(AERIS_DB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(AERIS_DB_STORE))db.createObjectStore(AERIS_DB_STORE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Could not open offline database'));
+ });}
+ return aerisDbPromise;
+}
+async function saveOfflineSnapshot(type,data){
+ const context=currentLiveContext();
+ const record={type,context,label:(context==='geo'?'Last device location':$('location')?.value||'Selected city'),savedAt:new Date().toISOString(),data};
+ const key=type+'|'+context;
+ try{
+  const db=await openAerisDb();
+  await new Promise((resolve,reject)=>{const tx=db.transaction(AERIS_DB_STORE,'readwrite');tx.objectStore(AERIS_DB_STORE).put(record,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Offline save failed'));tx.onabort=()=>reject(tx.error||new Error('Offline save aborted'));});
+ }catch(err){
+  try{localStorage.setItem('aeris:snapshot:'+key,JSON.stringify(record));}catch(_){}
+ }
+ try{localStorage.setItem('aeris:last-context',context);localStorage.setItem('aeris:last-label',record.label);}catch(_){}
+ return record;
+}
+async function readOfflineSnapshot(type){
+ const context=activeOfflineContext(),key=type+'|'+context;
+ try{
+  const db=await openAerisDb();
+  const found=await new Promise((resolve,reject)=>{const tx=db.transaction(AERIS_DB_STORE,'readonly');const req=tx.objectStore(AERIS_DB_STORE).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||new Error('Offline read failed'));});
+  if(found)return found;
+ }catch(_){}
+ try{const raw=localStorage.getItem('aeris:snapshot:'+key);return raw?JSON.parse(raw):null;}catch(_){return null;}
+}
+function savedAtLabel(record){if(!record?.savedAt)return 'Saved on this device';const d=new Date(record.savedAt);return Number.isNaN(d.getTime())?'Saved on this device':'Saved on this device: '+d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}
+function setOfflineBanner(mode,detail){
+ const banner=$('offlineBanner');if(!banner)return;
+ if(mode==='online'){banner.hidden=true;banner.classList.remove('online-hint');return;}
+ banner.hidden=false;banner.classList.toggle('online-hint',mode==='partial');
+ $('offlineTitle').textContent=mode==='offline'?'OFFLINE MODE · SAVED READINGS':mode==='partial'?'SOME FEEDS UNAVAILABLE · SAVED READINGS':'OFFLINE MODE';
+ $('offlineDetail').textContent=detail||'Showing the most recent readings saved on this device.';
+}
+function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),2800)}
+function appIsInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+let deferredInstallPrompt=null;
+function initAerisInstall(){
+ const button=$('installBtn');if(!button)return;
+ if(appIsInstalled()){button.hidden=true;return;}
+ button.addEventListener('click',async()=>{
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted')showToast('App installation started.');else showToast('You can install later from your browser menu.');return;}
+  const dialog=$('mobileUseDialog');if(dialog?.showModal)dialog.showModal();else showToast('Open this site on your phone and use the browser menu to install or add it to your home screen.');
+ });
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;button.hidden=false;});
+ window.addEventListener('appinstalled',()=>{button.hidden=true;showToast('Aeris installed.');});
+ const dialog=$('mobileUseDialog');
+ $('closeMobileDialog').addEventListener('click',()=>dialog?.close());
+ dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ $('copyMobileLink').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(location.href);showToast('Aeris link copied. Open it on your phone to continue.');dialog?.close();}
+  catch(_){showToast('Copy the current page address and open it on your phone.');}
+ });
+}
+function registerAerisServiceWorker(){
+ const secure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ if('serviceWorker' in navigator&&secure){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+}
+
+// ---------------------------------------------------------------------------
+// NAVIGATION & GLOBAL LIVE STATE
+// ---------------------------------------------------------------------------
+function go(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+try{const preferredCity=localStorage.getItem('aeris:selected-city');if(preferredCity&&[...$('location').options].some(o=>o.value===preferredCity||o.textContent===preferredCity))$('location').value=preferredCity;}catch(_){}
+
+const CITY_COORDS={
+ 'New Delhi':[28.6139,77.2090],'Dwarka':[28.5921,77.0460],'Rohini':[28.7495,77.0565],
+ 'Chhattarpur':[28.4942,77.1749],'Connaught Place':[28.6315,77.2167],'Gurugram':[28.4595,77.0266],
+ 'Noida':[28.5355,77.3910],'Mumbai':[19.0760,72.8777],'Bengaluru':[12.9716,77.5946],
+ 'Chennai':[13.0827,80.2707],'Kolkata':[22.5726,88.3639],'Hyderabad':[17.3850,78.4867],
+ 'Pune':[18.5204,73.8567],'Ahmedabad':[23.0225,72.5714],'Jaipur':[26.9124,75.7873],
+ 'Lucknow':[26.8467,80.9462],'Chandigarh':[30.7333,76.7794]
+};
+const LOCALITY_TO_CITY={Dwarka:'Delhi',Rohini:'Delhi',Chhattarpur:'Delhi','Connaught Place':'Delhi','New Delhi':'Delhi'};
+const CITY_SAMPLE_ROUTES={
+ 'New Delhi':['Chhattarpur, New Delhi','Bhikaji Cama Place, New Delhi'],
+ 'Dwarka':['Dwarka Sector 21, Delhi','Connaught Place, New Delhi'],
+ 'Rohini':['Rohini Sector 18, Delhi','Kashmere Gate, Delhi'],
+ 'Chhattarpur':['Chhattarpur, New Delhi','Bhikaji Cama Place, New Delhi'],
+ 'Connaught Place':['Connaught Place, New Delhi','Noida Sector 18'],
+ 'Gurugram':['Cyber Hub, Gurugram','MG Road, Gurugram'],
+ 'Noida':['Sector 62, Noida','Sector 18, Noida'],
+ 'Mumbai':['Bandra Kurla Complex, Mumbai','Nariman Point, Mumbai'],
+ 'Bengaluru':['Indiranagar, Bengaluru','Whitefield, Bengaluru'],
+ 'Chennai':['T. Nagar, Chennai','Guindy, Chennai'],
+ 'Kolkata':['Salt Lake Sector V, Kolkata','Park Street, Kolkata'],
+ 'Hyderabad':['Hitech City, Hyderabad','Banjara Hills, Hyderabad'],
+ 'Pune':['Kothrud, Pune','Hinjewadi, Pune'],
+ 'Ahmedabad':['Navrangpura, Ahmedabad','SG Highway, Ahmedabad'],
+ 'Jaipur':['Malviya Nagar, Jaipur','MI Road, Jaipur'],
+ 'Lucknow':['Gomti Nagar, Lucknow','Hazratganj, Lucknow'],
+ 'Chandigarh':['Sector 17, Chandigarh','Sector 43, Chandigarh']
+};
+
+let userCoordinates=null,stationRecords=[],selectedStationRecord=null,refreshTimer=null,lastRefreshAt=0;
+const liveState={
+ city:'New Delhi',stationName:'',aqi:null,category:'Not reported',mainPollutant:'PM2.5',
+ updated:'',retrieved:'',pollutants:{},
+ cityStats:{count:0,reporting:0,meanAqi:null,best:null,worst:null,bands:{}},
+ route:null,
+ exposure:null,
+ sim:null
+};
+
+// ---------------------------------------------------------------------------
+// HELPERS & LIVE DATA PARSING (DEBUGGED)
+// ---------------------------------------------------------------------------
+const normaliseKey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function showNum(v,digits=1){if(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))return '—';return Number(v).toFixed(digits).replace(/\.0$/,'')}
+function haversineKm(lat1,lon1,lat2,lon2){
+ const R=6371,toRad=d=>d*Math.PI/180;
+ const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function toNumeric(v){
+ if(v===null||v===undefined)return null;
+ if(typeof v==='number')return Number.isFinite(v)?v:null;
+ if(typeof v==='string'){const n=Number(v.replace(/,/g,''));return Number.isFinite(n)?n:null}
+ if(Array.isArray(v))return v.length?toNumeric(v[0]):null;
+ if(typeof v==='object'){for(const k of ['avg','average','value','concentration','mean','reading','measurement'])if(v[k]!==undefined){const n=toNumeric(v[k]);if(n!==null)return n}}
+ return null;
+}
+function findNamedValue(obj,aliases){
+ const wanted=new Set(aliases.map(normaliseKey));let result=null;
+ function walk(node,depth){
+  if(result!==null||depth>6||node===null||node===undefined)return;
+  if(Array.isArray(node)){for(const item of node)walk(item,depth+1);return}
+  if(typeof node!=='object')return;
+  const param=node.parameter??node.pollutant??node.parameter_name??node.name;
+  if(param&&wanted.has(normaliseKey(param))){
+   for(const k of ['avg','average','value','concentration','mean','reading']){const n=toNumeric(node[k]);if(n!==null){result=n;return}}
+  }
+  for(const [key,value] of Object.entries(node)){
+   if(wanted.has(normaliseKey(key))){const n=toNumeric(value);if(n!==null){result=n;return}}
+  }
+  for(const value of Object.values(node))walk(value,depth+1);
+ }
+ walk(obj,0);return result;
+}
+function findPollutantEntry(record,aliases){
+ const p=record?.pollutants;
+ if(p&&typeof p==='object'){
+  const wanted=new Set(aliases.map(normaliseKey));
+  for(const [k,v] of Object.entries(p)){
+   if(wanted.has(normaliseKey(k))){
+    if(v&&typeof v==='object')return {avg:toNumeric(v.avg??v.average??v.value),min:toNumeric(v.min),max:toNumeric(v.max)};
+    return {avg:toNumeric(v),min:null,max:null};
+   }
+  }
+ }
+ return {avg:findNamedValue(record,aliases),min:null,max:null};
+}
+function findText(obj,aliases){
+ const wanted=new Set(aliases.map(normaliseKey));let found=null;
+ function walk(node,depth){
+  if(found!==null||depth>5||!node||typeof node!=='object')return;
+  if(Array.isArray(node)){for(const item of node)walk(item,depth+1);return}
+  for(const [k,v] of Object.entries(node)){if(wanted.has(normaliseKey(k))&&v!==null&&v!==undefined&&typeof v!=='object'&&String(v).trim()){found=String(v);return}}
+  for(const v of Object.values(node))walk(v,depth+1);
+ }
+ walk(obj,0);return found;
+}
+function looksLikeStation(o){if(!o||typeof o!=='object'||Array.isArray(o))return false;return !!(findText(o,['station','station_name','stationName','site_name','location_name'])||findNamedValue(o,['aqi','national_aqi','pm25','pm2_5','pm10']))}
+function findStationArray(body){
+ let best=[];
+ function walk(node,depth){
+  if(depth>6||!node||typeof node!=='object')return;
+  if(Array.isArray(node)){const rows=node.filter(looksLikeStation);if(rows.length>best.length)best=rows;for(const x of node)if(x&&typeof x==='object')walk(x,depth+1);return}
+  for(const v of Object.values(node))walk(v,depth+1);
+ }
+ walk(body,0);return best;
+}
+function getAqi(r){return findNamedValue(r,['aqi','national_aqi','nationalAQI','aqi_value','air_quality_index','airqualityindex'])}
+const POLLUTANT_ALIASES={
+ pm25:['pm25','pm2_5','pm2.5','particulate_matter_2_5'],
+ pm10:['pm10','particulate_matter_10'],
+ no2:['no2','nitrogen_dioxide'],
+ so2:['so2','sulphur_dioxide','sulfur_dioxide'],
+ o3:['o3','ozone'],
+ co:['co','carbon_monoxide'],
+ nh3:['nh3','ammonia']
+};
+function getPollutantEntry(r,key){return findPollutantEntry(r,POLLUTANT_ALIASES[key]||[key])}
+function stationName(r,i){return findText(r,['station','station_name','stationName','site_name','location_name','name'])||('Monitoring station '+(i+1))}
+// FIX 1: Include 'updated' (which api.dharun.dev returns!)
+function stationTimestamp(r){return findText(r,['updated','last_updated','last_update','updated_at','lastUpdated','timestamp','datetime','date_time','collected_at','measurement_time','time'])}
+// FIX 2: Properly parse IST timestamps without timezone ("YYYY-MM-DD HH:MM" and "DD-MM-YYYY HH:MM")
+function parseApiDate(value){
+ if(!value)return null;
+ const s=String(value).trim();
+ // ISO without timezone e.g. "2026-11-25 19:00" or "2026-11-25T19:00" -> treat as IST (+05:30)
+ const ymd=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+ if(ymd)return new Date(`${ymd[1]}-${ymd[2]}-${ymd[3]}T${ymd[4]}:${ymd[5]}:${ymd[6]||'00'}+05:30`);
+ const dmy=s.match(/^(\d{2})-(\d{2})-(\d{4})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+ if(dmy)return new Date(`${dmy[3]}-${dmy[2]}-${dmy[1]}T${dmy[4]}:${dmy[5]}:${dmy[6]||'00'}+05:30`);
+ const d=new Date(s);
+ return Number.isNaN(d.getTime())?null:d;
+}
+function fmtTime(value){
+ if(!value)return 'Reading time not supplied by feed';
+ const d=parseApiDate(value);
+ if(!d)return 'Reported: '+value;
+ return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST';
+}
+function readingAgeText(value){
+ const d=parseApiDate(value);if(!d)return '';
+ const hours=(Date.now()-d.getTime())/3600000;
+ if(hours>4)return ' · STALE ('+Math.round(hours)+'h old)';
+ if(hours>=0&&hours<=2.5)return ' · FRESH';
+ return '';
+}
+function cityForLocation(loc){return LOCALITY_TO_CITY[loc]||loc}
+function activeAnchorCoords(){
+ if(userCoordinates)return userCoordinates;
+ const loc=$('location')?.value||'New Delhi';
+ return CITY_COORDS[loc]||CITY_COORDS['New Delhi'];
+}
+function categoryForAqi(n){if(n===null||!Number.isFinite(n))return 'Not reported';if(n<=50)return 'Good';if(n<=100)return 'Satisfactory';if(n<=200)return 'Moderate';if(n<=300)return 'Poor';if(n<=400)return 'Very Poor';return 'Severe'}
+function colourForCategory(cat){const c=String(cat||'').toLowerCase();if(c.includes('good'))return '#16834a';if(c.includes('satisfactory'))return '#2da668';if(c.includes('moderate'))return '#b58900';if(c==='poor'||c.startsWith('poor '))return '#d97706';if(c.includes('very poor'))return '#dc5226';if(c.includes('severe'))return '#b91c1c';return '#617568'}
+function guidanceForAqi(n){
+ if(n===null)return {title:'Live station AQI is not available',body:'No current CPCB AQI value is available for this station. Select another station from the dropdown or check nearby stations in the Community tab.',tags:['Choose another station','Check Community tab','Refresh readings']};
+ if(n<=50)return {title:'Air is in the Good range',body:'The selected station reports Good air quality. Normal outdoor exercise and natural home ventilation are safe for most people.',tags:['Normal outdoor activity','Open windows for fresh air','Keep checking hourly']};
+ if(n<=100)return {title:'Air is in the Satisfactory range',body:'Air quality is acceptable, though very sensitive individuals may experience minor discomfort during prolonged exertion. This is the selected station reading; nearby areas may differ.',tags:['Normal activity','Sensitive groups monitor','Refresh for updates']};
+ if(n<=200)return {title:'Take care during prolonged outdoor exertion',body:'Moderate AQI can cause breathing discomfort for people with asthma, lung or heart conditions, children, and older adults. Use the current station reading and official alerts when planning strenuous activity.',tags:['Reduce heavy outdoor exertion','Check official alerts','Protect sensitive groups']};
+ if(n<=300)return {title:'Reduce outdoor physical exertion',body:'Poor AQI causes breathing discomfort on prolonged exposure. Shift workouts indoors, prefer AC metro/recirculate mode in transit, and run HEPA filtration indoors.',tags:['Avoid outdoor workouts','Prefer metro / HEPA indoors','Use N95 in traffic']};
+ if(n<=400)return {title:'Very Poor air — limit outdoor exposure',body:'Very Poor AQI can increase health risks with prolonged exposure. Limit strenuous outdoor activity, keep vulnerable groups in cleaner indoor air where possible, and follow official advisories.',tags:['Limit outdoor exertion','Use clean indoor air','Follow official alerts']};
+ return {title:'Severe air quality — minimise all exposure',body:'Severe AQI affects even healthy people. Avoid outdoor physical activity, keep indoor air filtered, avoid indoor smoke/incense, and follow official government advisories.',tags:['Avoid outdoor activity','Strict indoor clean air','Follow official alerts']};
+}
+function updateGuidance(n){
+ const g=guidanceForAqi(n);
+ $('guidanceTitle').textContent=g.title;
+ $('dailyBriefing').textContent=g.body;
+ ['guidanceTag1','guidanceTag2','guidanceTag3'].forEach((id,i)=>$(id).textContent=g.tags[i]||'');
+}
+function setLiveStatus(message,badge='LIVE',kind='ok'){
+ $('liveStatus').textContent=message;
+ $('liveBadge').textContent=badge;
+ $('liveBadge').className='pill'+(kind==='error'?' bad':kind==='loading'?' warn':'');
+ $('connectionStatus').innerHTML=(kind==='error'?'● DATA FEED ISSUE':kind==='loading'?'● CONNECTING TO LIVE DATA':'● LIVE DATA CONNECTION')+'<br><span class="muted">CPCB STATIONS · INDIA</span>';
+}
+function stationDistanceKm(record){
+ if(Number.isFinite(Number(record?.distance_km)))return Number(record.distance_km);
+ const lat=Number(record?.latitude),lon=Number(record?.longitude);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
+ const anchor=activeAnchorCoords();
+ return haversineKm(anchor[0],anchor[1],lat,lon);
+}
+
+function renderStation(record,index){
+ selectedStationRecord=record;
+ const aqi=getAqi(record);
+ const rawCat=findText(record,['category','aqi_category','aqiCategory','band'])||categoryForAqi(aqi);
+ const category=rawCat.replace(/\b\w/g,c=>c.toUpperCase());
+ const color=colourForCategory(category);
+ const mainPoll=findText(record,['main_pollutant','mainPollutant'])||'—';
+ $('aqi').textContent=aqi===null?'—':showNum(aqi,0);
+ $('aqiCategory').textContent=category;
+ $('aqiCategory').style.color=color;
+ $('aqi').style.color=color;
+ $('aqiBar').style.width=aqi===null?'0%':Math.max(0,Math.min(100,aqi/500*100))+'%';
+ $('aqiBar').style.background=color;
+ $('aqiMainPollutant').textContent='Main: '+mainPoll;
+
+ const pKeys=['pm25','pm10','no2','so2','o3','co','nh3'];
+ const parsedPollutants={};
+ for(const k of pKeys){
+  const entry=getPollutantEntry(record,k);
+  parsedPollutants[k]=entry;
+  $(k).textContent=showNum(entry.avg,0);
+  const rangeEl=$(k+'Range');
+  if(rangeEl){
+   rangeEl.textContent=(entry.min!==null&&entry.max!==null)?`Sub-index (${showNum(entry.min,0)}–${showNum(entry.max,0)})`:'CPCB sub-index';
+  }
+ }
+ const name=stationName(record,index);
+ const time=stationTimestamp(record);
+ const dist=stationDistanceKm(record);
+ $('stationTitle').textContent=name;
+ $('stationMeta').textContent=(findText(record,['city'])||cityForLocation($('location').value))+' · CPCB monitoring station'+(dist!==null?` · ${dist.toFixed(1)} km away`:'');
+ $('aqiReadingMeta').textContent=(time?'Last reported: '+fmtTime(time):'Reading time not supplied by source')+readingAgeText(time);
+ $('airSourceTime').textContent=time?'Station reading: '+fmtTime(time):'Station timestamp not supplied by source';
+ $('airFreshness').textContent=time?(readingAgeText(time).includes('STALE')?'Stale (>4h)':'Live'):'Loaded';
+ updateGuidance(aqi);
+
+ liveState.city=$('location').value;
+ liveState.stationName=name;
+ liveState.aqi=aqi;
+ liveState.category=category;
+ liveState.mainPollutant=mainPoll;
+ liveState.updated=time||'';
+ liveState.pollutants=parsedPollutants;
+ syncAllTabsWithLiveData();
+}
+
+function computeCityStats(rows){
+ const withAqi=rows.map((r,i)=>({index:i,name:stationName(r,i),city:findText(r,['city'])||'',aqi:getAqi(r),category:findText(r,['category'])||categoryForAqi(getAqi(r)),main:findText(r,['main_pollutant'])||'—',updated:stationTimestamp(r),lat:Number(r.latitude),lon:Number(r.longitude)})).filter(x=>x.aqi!==null);
+ const bands={Good:0,Satisfactory:0,Moderate:0,Poor:0,'Very Poor':0,Severe:0};
+ let sum=0,best=null,worst=null;
+ for(const s of withAqi){
+  sum+=s.aqi;
+  const cat=categoryForAqi(s.aqi);
+  if(bands[cat]!==undefined)bands[cat]++;
+  if(!best||s.aqi<best.aqi)best=s;
+  if(!worst||s.aqi>worst.aqi)worst=s;
+ }
+ liveState.cityStats={
+  count:rows.length,
+  reporting:withAqi.length,
+  meanAqi:withAqi.length?Math.round(sum/withAqi.length):null,
+  best,worst,bands,stations:withAqi.sort((a,b)=>b.aqi-a.aqi)
+ };
+}
+
+async function fetchJson(url,timeoutMs=15000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const res=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
+  let body;
+  try{body=await res.json()}catch(_){throw new Error('Service returned unreadable JSON.')}
+  if(!res.ok)throw new Error(body?.error?.message||body?.message||('HTTP '+res.status));
+  if(body?.error)throw new Error(body.error.message||'Data service returned an error.');
+  return body;
+ }finally{clearTimeout(timer)}
+}
+
+function applyAirResponse(body,cachedRecord=null){
+ const rows=findStationArray(body);
+ if(!rows.length)throw new Error('No CPCB station records were found.');
+ stationRecords=rows;
+ computeCityStats(rows);
+
+ const loc=$('location').value;
+ const preferred=loc==='New Delhi'?['new delhi','mandir marg','talkatora']:[loc.toLowerCase()];
+ let preferredStation=null;
+ try{preferredStation=localStorage.getItem('aeris:selected-station:'+(cachedRecord?.context||currentLiveContext()));}catch(_){}
+ const wantedStation=cachedRecord?.data?.selectedName||preferredStation;
+ let initial=wantedStation?rows.find((r,i)=>stationName(r,i)===wantedStation):null;
+ if(!initial)initial=rows.find((r,i)=>preferred.some(s=>stationName(r,i).toLowerCase().includes(s)));
+ // FIX 5: Nearest-station fallback by Haversine distance when locality name isn't in station title (e.g., Chhattarpur, Connaught Place)
+ if(!initial){
+  const anchor=activeAnchorCoords();
+  let bestDist=Infinity;
+  for(const r of rows){
+   const lat=Number(r.latitude),lon=Number(r.longitude);
+   if(Number.isFinite(lat)&&Number.isFinite(lon)){
+    const d=haversineKm(anchor[0],anchor[1],lat,lon);
+    if(d<bestDist){bestDist=d;initial=r;}
+   }
+  }
+ }
+ if(!initial)initial=rows[0];
+
+ const select=$('station');
+ select.innerHTML='';
+ rows.forEach((r,i)=>{
+  const o=document.createElement('option');
+  o.value=String(i);
+  const a=getAqi(r),d=stationDistanceKm(r);
+  o.textContent=stationName(r,i)+(a!==null?' · AQI '+showNum(a,0):'')+(d!==null?' ('+d.toFixed(1)+' km)':'');
+  select.appendChild(o);
+ });
+ let ix=rows.indexOf(initial);if(ix<0)ix=0;
+ select.value=String(ix);select.disabled=false;
+ select.onchange=()=>{
+  const idx=Number(select.value)||0;
+  const selected=stationRecords[idx]||stationRecords[0];
+  renderStation(selected,idx);
+  try{localStorage.setItem('aeris:selected-station:'+(cachedRecord?.context||currentLiveContext()),stationName(selected,idx));}catch(_){}
+ };
+ renderStation(rows[ix],ix);
+
+ // FIX 3: Read meta.source.retrieved as well as meta.retrieved_at
+ const meta=body.meta||{};
+ const retrieved=meta.source?.retrieved||meta.retrieved||meta.retrieved_at||meta.retrievedAt||meta.updated_at||meta.generated_at;
+ liveState.retrieved=retrieved||'';
+ if(cachedRecord){
+  $('stationMeta').textContent=(cachedRecord.label||cityForLocation($('location').value))+' · CPCB station · SAVED COPY';
+  $('aqiReadingMeta').textContent+=' · '+savedAtLabel(cachedRecord);
+  $('airSourceTime').textContent+=' · '+savedAtLabel(cachedRecord);
+  $('airFreshness').textContent='Saved copy';
+  setLiveStatus('Showing last saved CPCB station response (not live).','SAVED COPY','error');
+ }else{
+  setLiveStatus(`Loaded ${rows.length} CPCB station(s). `+(retrieved?'Source retrieved: '+fmtTime(retrieved):''),'CPCB LIVE','ok');
+  $('connectionStatus').innerHTML='● CPCB FEED CONNECTED<br><span class="muted">STATION MEASUREMENTS · INDIA</span>';
+ }
+}
+
+async function loadAirData(){
+ const loc=$('location').value,apiBase='https://api.dharun.dev/v1/air-quality',params=new URLSearchParams();
+ if(userCoordinates)params.set('near',userCoordinates[0]+','+userCoordinates[1]);
+ else params.set('city',cityForLocation(loc));
+ try{
+  const body=await fetchJson(apiBase+'?'+params.toString());
+  if(!findStationArray(body).length)throw new Error('No CPCB station records returned for '+(userCoordinates?'your location':cityForLocation(loc))+'.');
+  const record=await saveOfflineSnapshot('air',{body,selectedName:null});
+  applyAirResponse(body,null);
+  return {cached:false,record};
+ }catch(error){
+  const cached=await readOfflineSnapshot('air');
+  if(cached?.data?.body){applyAirResponse(cached.data.body,cached);return {cached:true,error};}
+  throw error;
+ }
+}
+
+async function restoreCachedFeeds(){
+ const air=await readOfflineSnapshot('air');
+ const loaded=[];
+ if(air?.data?.body){try{applyAirResponse(air.data.body,air);loaded.push('CPCB stations');}catch(_){}}
+ else{$('airFreshness').textContent='No saved reading';$('stationTitle').textContent='No saved CPCB station data';}
+ setOfflineBanner('offline',loaded.length?'Offline. Showing saved '+loaded.join(', ')+' on this device.':'Offline and no saved snapshot yet.');
+ setLiveStatus(loaded.length?'Offline: showing saved readings.':'Offline: no saved readings yet.','OFFLINE','error');
+ $('lastRefresh').textContent=loaded.length?'Saved: '+savedAtLabel(air):'Offline · no saved snapshot';
+ syncAllTabsWithLiveData();
+ return loaded.length;
+}
+
+let refreshInFlight=false;
+async function refreshLiveData(){
+ if(refreshInFlight)return;
+ if(!navigator.onLine){await restoreCachedFeeds();return;}
+ refreshInFlight=true;
+ $('refreshBtn').disabled=true;$('refreshBtn').textContent='Refreshing…';$('station').disabled=true;
+ setLiveStatus('Refreshing observed CPCB station readings…','LOADING','loading');
+ $('airFreshness').textContent='Loading';
+ try{
+  const airResult=await loadAirData();
+  if(airResult?.cached){setOfflineBanner('partial','CPCB feed unavailable; showing the last saved station snapshot.');setLiveStatus('Showing a saved CPCB station snapshot.','SAVED COPY','error');}
+  else if(airResult){setOfflineBanner('online');}
+  lastRefreshAt=Date.now();
+  $('lastRefresh').textContent='Last checked: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  syncAllTabsWithLiveData();
+ }catch(error){
+  setLiveStatus('Air-quality station feed unavailable: '+(error?.message||'Unknown error'),'AIR OFFLINE','error');
+  stationRecords=[];selectedStationRecord=null;
+  liveState.city=cityForLocation($('location').value);liveState.stationName='';liveState.aqi=null;liveState.category='Not reported';liveState.mainPollutant='Not reported';liveState.updated='';liveState.pollutants={};liveState.cityStats={count:0,reporting:0,meanAqi:null,best:null,worst:null,bands:{}};liveState.route=null;
+  $('stationTitle').textContent='CPCB station data unavailable';
+  $('stationMeta').textContent='No live station measurement is available right now.';
+  $('aqi').textContent='—';$('aqiCategory').textContent='Unavailable';
+  $('aqi').style.color='#617568';$('aqiCategory').style.color='#617568';$('aqiBar').style.width='0%';
+  ['pm25','pm10','no2','so2','o3','co','nh3'].forEach(id=>$(id).textContent='—');
+  $('aqiReadingMeta').textContent='Retry or select another city.';
+  $('airFreshness').textContent='Unavailable';
+  updateGuidance(null);syncAllTabsWithLiveData();
+ }finally{
+  $('refreshBtn').disabled=false;$('refreshBtn').textContent='↻ Refresh';
+  $('station').disabled=stationRecords.length===0;
+  refreshInFlight=false;
+ }
+}
+
+// ---------------------------------------------------------------------------
+// TAB 2: EXPOSURE TWIN (OBSERVED CPCB AQI · ILLUSTRATIVE RELATIVE INDEX)
+// ---------------------------------------------------------------------------
+function updateExposureTwin(){
+ const aqi=Number.isFinite(liveState.aqi)?liveState.aqi:null;
+ const outdoorH=Number($('outdoor').value)||0;
+ const commuteH=Number($('expCommuteHours').value)||0;
+ const workH=Number($('expWorkHours').value)||0;
+ const homeH=Math.max(0,24-outdoorH-commuteH-workH);
+ $('outval').textContent=outdoorH+' hours';
+ $('expCommuteVal').textContent=commuteH+' hours';
+ $('expWorkVal').textContent=workH+' hours';
+
+ const homeF={none:0.65,basic:0.42,hepa:0.16}[$('filtration').value]??0.42;
+ const workF={none:0.68,basic:0.40,hepa:0.16}[$('expWorkFiltration').value]??0.40;
+ const commF={metro:0.42,car_ac:0.55,car_open:1.25,bike_walk:1.45}[$('expCommuteMode').value]??0.55;
+
+ $('expLiveBanner').innerHTML=`<span><b>Observed anchor:</b> ${escapeHtml(liveState.stationName||liveState.city)} · CPCB AQI <b>${aqi??'—'}</b> (${escapeHtml(liveState.category)})</span><span>Illustrative personal scenario · no dose estimate</span>`;
+
+ if(aqi===null){
+  ['expHomeConc','expCommuteConc','expWorkConc','expOutdoorConc','expDailyPm25','expSavedPct'].forEach(id=>$(id).textContent='—');
+  $('expWhoRatio').textContent='No observed CPCB AQI available for this station.';
+  $('expCleanWindow').textContent='No AQI';$('expCleanWindowSub').textContent='Select a reporting station';
+  $('profileResult').textContent='A station AQI is required before computing this illustrative comparison.';
+  liveState.exposure=null;
+  return;
+ }
+ const cHome=aqi*homeF,cComm=aqi*commF,cWork=aqi*workF,cOut=aqi;
+ const doseHome=cHome*homeH,doseComm=cComm*commuteH,doseWork=cWork*workH,doseOut=cOut*outdoorH;
+ const totalDose=doseHome+doseComm+doseWork+doseOut;
+ const savedPct=Math.round((1-totalDose/Math.max(1,aqi*24))*100);
+
+ $('expHomeConc').textContent='AQI '+showNum(cHome,0);
+ $('expCommuteConc').textContent='AQI '+showNum(cComm,0);
+ $('expWorkConc').textContent='AQI '+showNum(cWork,0);
+ $('expOutdoorConc').textContent='AQI '+showNum(cOut,0);
+ $('expHomeHoursLabel').textContent=`${showNum(homeH,1)} h/day · ${$('filtration').selectedOptions[0].text.split('(')[0].trim()}`;
+ $('expCommuteHoursLabel').textContent=`${showNum(commuteH,1)} h/day · ${$('expCommuteMode').selectedOptions[0].text.split('(')[0].trim()}`;
+ $('expWorkHoursLabel').textContent=`${showNum(workH,1)} h/day · ${$('expWorkFiltration').selectedOptions[0].text.split('(')[0].trim()}`;
+ $('expOutdoorHoursLabel').textContent=`${showNum(outdoorH,1)} h/day · selected station AQI`;
+
+ $('expDailyPm25').innerHTML=`${showNum(totalDose,0)} <span class="small muted">AQI·h</span>`;
+ $('expWhoRatio').textContent=`Relative index only · anchored to CPCB AQI ${showNum(aqi,0)} · not a health guideline or measured dose`;
+ $('expSavedPct').textContent=savedPct>=0?savedPct+'% lower':Math.abs(savedPct)+'% higher';
+
+ $('expCleanWindow').textContent='AQI '+showNum(aqi,0);
+ $('expCleanWindowSub').textContent=liveState.category+' · observed at selected station';
+
+ const denom=Math.max(0.01,totalDose);
+ const pComm=Math.round(doseComm/denom*100),pWork=Math.round(doseWork/denom*100),pHome=Math.round(doseHome/denom*100),pOut=Math.max(0,100-pComm-pWork-pHome);
+ $('expPctCommute').textContent=pComm+'%';$('expBarCommute').style.width=pComm+'%';
+ $('expPctWork').textContent=pWork+'%';$('expBarWork').style.width=pWork+'%';
+ $('expPctHome').textContent=pHome+'%';$('expBarHome').style.width=pHome+'%';
+ $('expPctOutdoor').textContent=pOut+'%';$('expBarOutdoor').style.width=pOut+'%';
+
+ $('profileResult').textContent=`The relative scenario index is ${showNum(totalDose,0)} AQI·h/day, ${Math.abs(savedPct)}% ${savedPct>=0?'lower':'higher'} than the unmitigated station-AQI anchor under these assumptions. `+(pComm>=30?'Your commute is the largest modeled share; the route/mode setting has the strongest influence.':pOut>=25?'Outdoor hours drive a major share; adjust the time slider to compare scenarios.':'Your indoor settings reduce the illustrative index relative to the outdoor anchor.');
+ liveState.exposure={ambientAqi:aqi,dailyAqiHours:totalDose,savedPct,shares:{commute:pComm,work:pWork,home:pHome,outdoor:pOut},outdoorH,commuteH,workH,homeH};
+}
+['outdoor','expCommuteHours','expWorkHours','filtration','expCommuteMode','expWorkFiltration'].forEach(id=>{
+ $(id).addEventListener('input',updateExposureTwin);
+ $(id).addEventListener('change',updateExposureTwin);
+});
+
+// ---------------------------------------------------------------------------
+// TAB 3: CLEAN-AIR ROUTES (LIVE GEOCODING + OSRM + ORIGIN/DEST CPCB)
+// ---------------------------------------------------------------------------
+async function geocodePlace(query){
+ const q=String(query||'').trim();
+ if(!q)throw new Error('Please enter a location.');
+ const coordinateMatch=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(coordinateMatch){
+  const lat=Number(coordinateMatch[1]),lon=Number(coordinateMatch[2]);
+  if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return {lat,lon,label:`Coordinates ${lat.toFixed(4)}, ${lon.toFixed(4)}`,source:'GPS / coordinates'};
+  throw new Error('Coordinates must be in latitude, longitude order and within valid ranges.');
+ }
+ const anchor=activeAnchorCoords();
+ const cityContext=cityForLocation($('location')?.value||'Delhi');
+ const fullQuery=q.includes(',')?q:`${q}, ${cityContext}, India`;
+
+ // 1. Photon (biased to active city)
+ try{
+  const u=`https://photon.komoot.io/api/?q=${encodeURIComponent(fullQuery)}&lat=${anchor[0]}&lon=${anchor[1]}&limit=5`;
+  const data=await fetchJson(u,9000);
+  const feat=(data.features||[]).find(f=>f?.geometry?.coordinates?.length>=2);
+  if(feat){
+   const [lon,lat]=feat.geometry.coordinates;
+   const p=feat.properties||{};
+   return {lat,lon,label:[p.name,p.city||p.county,p.state].filter(Boolean).slice(0,2).join(', ')||q,source:'Photon OSM'};
+  }
+ }catch(_){}
+
+ // Nominatim fallback when Photon is unavailable.
+ try{
+  const u=`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(fullQuery)}&format=json&limit=3`;
+  const data=await fetchJson(u,9000);
+  if(Array.isArray(data)&&data.length){
+   return {lat:Number(data[0].lat),lon:Number(data[0].lon),label:String(data[0].display_name||q).split(',').slice(0,2).join(','),source:'Nominatim OSM'};
+  }
+ }catch(_){}
+
+ throw new Error(`Could not geocode "${q}". Try adding the city name (e.g. "Indiranagar, Bengaluru").`);
+}
+
+function renderRouteSvg(start,end,coords,startStation,endStation){
+ const svg=$('routeSvg');
+ const allPts=[[start.lon,start.lat],[end.lon,end.lat],...(coords||[])];
+ const ssLat=Number(startStation?.latitude),ssLon=Number(startStation?.longitude);
+ const esLat=Number(endStation?.latitude),esLon=Number(endStation?.longitude);
+ if(Number.isFinite(ssLat)&&Number.isFinite(ssLon))allPts.push([ssLon,ssLat]);
+ if(Number.isFinite(esLat)&&Number.isFinite(esLon))allPts.push([esLon,esLat]);
+
+ const lons=allPts.map(p=>p[0]),lats=allPts.map(p=>p[1]);
+ const minLon=Math.min(...lons),maxLon=Math.max(...lons),minLat=Math.min(...lats),maxLat=Math.max(...lats);
+ const spanLon=Math.max(0.008,maxLon-minLon),spanLat=Math.max(0.008,maxLat-minLat);
+ const padX=65,padY=34,W=640,H=240;
+ const px=lon=>padX+(lon-minLon)/spanLon*(W-2*padX);
+ const py=lat=>H-padY-(lat-minLat)/spanLat*(H-2*padY);
+
+ const poly=(coords&&coords.length>=2?coords:[[start.lon,start.lat],[end.lon,end.lat]]).map(c=>`${px(c[0]).toFixed(1)},${py(c[1]).toFixed(1)}`).join(' ');
+ const sx=px(start.lon).toFixed(1),sy=py(start.lat).toFixed(1);
+ const ex=px(end.lon).toFixed(1),ey=py(end.lat).toFixed(1);
+
+ let stationPins='';
+ [[startStation,'Origin CPCB'],[endStation,'Dest CPCB']].forEach(([st])=>{
+  if(!st)return;
+  const lat=Number(st.latitude),lon=Number(st.longitude);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+  const a=getAqi(st),col=colourForCategory(categoryForAqi(a));
+  const x=px(lon).toFixed(1),y=py(lat).toFixed(1);
+  stationPins+=`<circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${Number(y)-10}" text-anchor="middle" fill="#183b28" font-size="10" font-weight="700">${escapeHtml(stationName(st,0).split(',')[0])} (AQI ${a??'—'})</text>`;
+ });
+
+ svg.innerHTML=`
+  <defs><pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4efe7" stroke-width="1"/></pattern></defs>
+  <rect width="640" height="240" fill="url(#gridPat)"/>
+  <polyline points="${poly}" fill="none" stroke="#16834a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  ${stationPins}
+  <circle cx="${sx}" cy="${sy}" r="8" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
+  <text x="${sx}" y="${Number(sy)+19}" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="800">START: ${escapeHtml(start.label.split(',')[0])}</text>
+  <circle cx="${ex}" cy="${ey}" r="8" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+  <text x="${ex}" y="${Number(ey)+19}" text-anchor="middle" fill="#9a4b00" font-size="11" font-weight="800">END: ${escapeHtml(end.label.split(',')[0])}</text>
+ `;
+}
+
+let routeRunInFlight=false;
+async function compareLiveRoutes(){
+ if(routeRunInFlight)return;
+ const fromText=$('from').value.trim(),toText=$('to').value.trim();
+ if(!fromText||!toText){$('routeMsg').textContent='Enter both a starting point and destination.';return;}
+ routeRunInFlight=true;
+ $('routeCompareBtn').disabled=true;$('routeCompareBtn').textContent='Routing…';
+ $('routeCorridorBadge').textContent='FETCHING LIVE ROUTE';
+ $('routeMsg').textContent='Geocoding both places, finding a road route, and checking nearby CPCB stations…';
+ try{
+  const [start,end]=await Promise.all([geocodePlace(fromText),geocodePlace(toText)]);
+  const [osrmRes,startAirRes,endAirRes]=await Promise.allSettled([
+   fetchJson(`https://router.project-osrm.org/route/v1/driving/${start.lon},${start.lat};${end.lon},${end.lat}?overview=simplified&geometries=geojson`,12000),
+   fetchJson(`https://api.dharun.dev/v1/air-quality?near=${start.lat.toFixed(4)},${start.lon.toFixed(4)}`,12000),
+   fetchJson(`https://api.dharun.dev/v1/air-quality?near=${end.lat.toFixed(4)},${end.lon.toFixed(4)}`,12000)
+  ]);
+
+  let distKm=haversineKm(start.lat,start.lon,end.lat,end.lon)*1.25;
+  let driveMin=Math.max(5,Math.round(distKm/26*60));
+  let coords=[[start.lon,start.lat],[end.lon,end.lat]];
+  let routingNote='Haversine corridor estimate';
+  if(osrmRes.status==='fulfilled'&&osrmRes.value?.routes?.length){
+   const r=osrmRes.value.routes[0];
+   distKm=r.distance/1000;
+   driveMin=Math.max(3,Math.round(r.duration/60));
+   coords=r.geometry?.coordinates||coords;
+   routingNote='Live OSRM road geometry';
+  }
+
+  const startStations=startAirRes.status==='fulfilled'?findStationArray(startAirRes.value):[];
+  const endStations=endAirRes.status==='fulfilled'?findStationArray(endAirRes.value):[];
+  const nearest=(rows,point)=>rows.map(row=>({row,dist:haversineKm(point.lat,point.lon,Number(row.latitude),Number(row.longitude))})).filter(x=>Number.isFinite(x.dist)).sort((a,b)=>a.dist-b.dist)[0]?.row||rows[0]||null;
+  const sSt=nearest(startStations,start),eSt=nearest(endStations,end);
+  const sAqi=sSt?getAqi(sSt):null,eAqi=eSt?getAqi(eSt):null;
+  const endpointAqis=[sAqi,eAqi].filter(Number.isFinite);
+  const endpointAqi=endpointAqis.length?endpointAqis.reduce((sum,value)=>sum+value,0)/endpointAqis.length:null;
+
+  renderRouteSvg(start,end,coords,sSt,eSt);
+
+  const metroMin=Math.max(6,Math.round(distKm*2.1+8));
+  const poolMin=Math.round(driveMin*1.12);
+  const bikeMin=Math.max(5,Math.round(distKm/15*60));
+
+  const modes=[
+   {name:'METRO / AC RAIL',min:metroMin,factor:0.42,co2PerKm:0.035,badge:'Illustrative lower-contact factor',cls:'green'},
+   {name:'CAR (AC RECIRCULATE)',min:driveMin,factor:0.58,co2PerKm:0.155,badge:'Scenario factor · actual varies',cls:''},
+   {name:'CARPOOL (SHARED)',min:poolMin,factor:0.65,co2PerKm:0.065,badge:'Illustrative shared-trip factor',cls:'green'},
+   {name:distKm>12?'E-BIKE / BUS':'WALK / CYCLE',min:bikeMin,factor:1.45,co2PerKm:0.0,badge:(sAqi||0)>200?'Higher outdoor AQI contact in this scenario':'Zero tailpipe emissions',cls:(sAqi||0)>200?'':'green'}
+  ];
+
+  $('routeResults').innerHTML=modes.map(m=>{
+   const score=endpointAqi===null?null:endpointAqi*m.factor*(m.min/60);
+   const co2=distKm*m.co2PerKm;
+   return `<div class="metric">
+    <div class="small muted">${m.name}</div>
+    <div class="stat">${m.min} min <span class="small muted">(${distKm.toFixed(1)} km)</span></div>
+    <div class="small">Relative route index: <b>${score===null?'—':score.toFixed(1)+' AQI·h'}</b></div>
+    <div class="small">Estimated trip CO₂: <b>${co2.toFixed(2)} kg</b></div>
+    <div class="small ${m.cls}" style="margin-top:4px">${m.badge}</div>
+   </div>`;
+  }).join('');
+
+  $('routeCorridorBadge').textContent=`${distKm.toFixed(1)} km · ${routingNote.toUpperCase()}`;
+  $('routeMsg').textContent=`${start.label} → ${end.label} (${distKm.toFixed(1)} km via ${routingNote}). Origin CPCB: ${sSt?stationName(sSt,0)+' (AQI '+(sAqi??'not reported')+')':'not available'} · Destination CPCB: ${eSt?stationName(eSt,0)+' (AQI '+(eAqi??'not reported')+')':'not available'}. Endpoint readings are location anchors and do not measure pollution along this corridor.`;
+  liveState.route={from:start.label,to:end.label,distKm:Number(distKm.toFixed(1)),driveMin,metroMin,endpointAqi,startStation:sSt?stationName(sSt,0):null,startAqi:sAqi,endStation:eSt?stationName(eSt,0):null,endAqi:eAqi};
+  syncAllTabsWithLiveData();
+ }catch(err){
+  $('routeCorridorBadge').textContent='ROUTE ERROR';
+  $('routeMsg').textContent='Could not resolve live route: '+(err?.message||'Network error');
+ }finally{
+  $('routeCompareBtn').disabled=false;$('routeCompareBtn').textContent='Compare live routes →';
+  routeRunInFlight=false;
+ }
+}
+$('routeCompareBtn').addEventListener('click',compareLiveRoutes);
+$('routeUseGpsBtn').addEventListener('click',()=>{
+ if(!navigator.geolocation){showToast('Browser geolocation unavailable.');return;}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoordinates=[pos.coords.latitude,pos.coords.longitude];
+  $('from').value=`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+  compareLiveRoutes();
+ },()=>showToast('Location permission denied.'));
+});
+$('routePresetBtn').addEventListener('click',()=>{
+ const pair=CITY_SAMPLE_ROUTES[$('location').value]||['New Delhi','Gurugram'];
+ $('from').value=pair[0];$('to').value=pair[1];
+ compareLiveRoutes();
+});
+
+// ---------------------------------------------------------------------------
+// TAB 4: WHAT-IF LAB (OBSERVED AQI ANCHOR + ILLUSTRATIVE ASSUMPTIONS)
+// ---------------------------------------------------------------------------
+function simulate(){
+ const d=+$('days').value,km=+$('distance').value,s=$('scenario').value;
+ $('daysval').textContent=d+' days';$('distval').textContent=km+' km';
+ const mainP=liveState.mainPollutant||'PM2.5';
+ const aqi=liveState.aqi;
+
+ $('simLiveBaseline').innerHTML=`<span><b>Observed station baseline (${escapeHtml(liveState.stationName||liveState.city)}):</b> CPCB AQI <b>${aqi??'—'}</b> (${escapeHtml(liveState.category)}) · Dominant reported pollutant: <b>${escapeHtml(mainP)}</b> · Scenario factors are illustrative.</span>`;
+
+ const rate=s==='metro'?0.12:s==='pool'?0.085:s==='wfh'?0.155:s==='ev'?0.11:0;
+ const co2Amt=s==='energy'?d*2*0.72:s==='waste'?d*1.8:d*km*2*rate;
+ const travelHrsPerDay=Math.min(3.5,(km*2)/26);
+ const expFactor=s==='metro'?0.35:s==='pool'?0.22:s==='wfh'?0.65:s==='ev'?0.12:s==='waste'?0.40:0.05;
+ const exposureSaved=Number.isFinite(aqi)?(s==='energy'?d*aqi*0.03:d*travelHrsPerDay*aqi*expFactor):null;
+
+ $('co2').textContent=co2Amt.toFixed(1)+' kg';
+ $('simActions').textContent=d;
+ $('simType').textContent=s==='energy'?'Energy':s==='waste'?'Clean Air':'Mobility';
+ $('simExposureSaved').textContent=exposureSaved===null?'—':exposureSaved.toFixed(0)+' AQI·h';
+
+ const relevance=mainP.includes('NO2')||mainP.includes('PM2.5')
+  ?`Today's dominant pollutant at ${liveState.stationName||liveState.city} is ${mainP}, which is heavily driven by tailpipe & urban combustion — making ${s==='energy'?'grid demand cuts':s==='waste'?'zero open burning':'commute shifts'} directly relevant.`
+  :`Today's dominant pollutant is ${mainP}. Combine clean mobility with dust/emission prevention for maximum local impact.`;
+
+ $('simExplanation').textContent=`${exposureSaved===null?'No station AQI is available, so the relative index is not calculated.':`Using the selected station AQI ${showNum(aqi,0)}, the illustrative relative index shifts by about ${exposureSaved.toFixed(0)} AQI·h per month.`} The scenario assumes ${showNum(travelHrsPerDay,1)} travel hours/day for mobility comparisons and estimates ~${co2Amt.toFixed(1)} kg CO₂/month. ${relevance}`;
+ liveState.sim={scenario:s,label:$('scenario').selectedOptions[0].text,days:d,km,co2Kg:Number(co2Amt.toFixed(1)),exposureSaved:exposureSaved===null?null:Math.round(exposureSaved)};
+}
+['days','distance','scenario'].forEach(id=>{$(id).addEventListener('input',simulate);$(id).addEventListener('change',simulate);});
+$('simRunBtn').addEventListener('click',simulate);
+
+// ---------------------------------------------------------------------------
+// TAB 6: IMPACT LEDGER (PERSISTENT + SYNCED)
+// ---------------------------------------------------------------------------
+const LEDGER_KEY='aeris:ledger-v1';
+const CHECKLIST_KEY='aeris:checklist-v1';
+function loadLedger(){
+ try{
+  const raw=localStorage.getItem(LEDGER_KEY);
+  if(raw){
+   const data=JSON.parse(raw);
+   if(data.exposureUnits!=='aqi-hours-v2'){
+    data.legacyExposureSaved=Number(data.legacyExposureSaved||0)+Number(data.exposureSaved||0);
+    data.exposureSaved=0;data.exposureUnits='aqi-hours-v2';
+    saveLedger(data);
+   }
+   return data;
+  }
+ }catch(_){}
+ return {co2Kg:0,trips:0,energyKwh:0,exposureSaved:0,exposureUnits:'aqi-hours-v2',entries:[]};
+}
+function saveLedger(data){try{localStorage.setItem(LEDGER_KEY,JSON.stringify(data));}catch(_){}}
+function renderLedger(){
+ const l=loadLedger();
+ const checked=document.querySelectorAll('#checklist input:checked').length;
+ $('progress').textContent=checked+' of 4 actions completed';
+ $('done').textContent=checked;
+ $('impactProgress').textContent=Math.round(checked/4*100)+'%';
+ $('impactBar').style.width=(checked/4*100)+'%';
+ $('totalco2').textContent=Number(l.co2Kg||0).toFixed(1)+' kg';
+ $('trips').textContent=String(l.trips||0);
+ $('energySaved').textContent=Number(l.energyKwh||0).toFixed(0)+' kWh';
+ $('exposureAvoided').textContent=Math.round(l.exposureSaved||0)+' AQI·h';
+ $('legacyLedgerNote').hidden=!(Number(l.legacyExposureSaved)>0);
+ const entries=Array.isArray(l.entries)?l.entries:[];
+ $('ledgerCountBadge').textContent=entries.length+' entries';
+ $('ledgerHistory').innerHTML=entries.length
+  ?entries.slice(0,25).map(e=>`<div class="history-item"><div><b>${escapeHtml(e.title)}</b><div class="muted">${escapeHtml(e.detail)}</div></div><span class="pill">${escapeHtml(e.time)}</span></div>`).join('')
+  :'<div class="small muted">No logged check-ins or committed scenarios yet. Click "Log current live AQI check-in" above or commit a scenario from What-If Lab / Clean-Air Routes.</div>';
+}
+function addLedgerEntry(entry){
+ const l=loadLedger();
+ l.co2Kg=(l.co2Kg||0)+(entry.co2Kg||0);
+ l.trips=(l.trips||0)+(entry.trips||0);
+ l.energyKwh=(l.energyKwh||0)+(entry.energyKwh||0);
+ l.exposureSaved=(l.exposureSaved||0)+(entry.exposureSaved||0);
+ l.exposureUnits='aqi-hours-v2';
+ l.entries=[{title:entry.title,detail:entry.detail,time:new Date().toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'})},...(l.entries||[])].slice(0,60);
+ saveLedger(l);
+ renderLedger();
+}
+function initChecklist(){
+ let saved=[false,false,false,false];
+ try{const raw=localStorage.getItem(CHECKLIST_KEY);if(raw)saved=JSON.parse(raw);}catch(_){}
+ document.querySelectorAll('#checklist input').forEach((cb,i)=>{
+  cb.checked=Boolean(saved[i]);
+  cb.addEventListener('change',()=>{
+   const state=[...document.querySelectorAll('#checklist input')].map(x=>x.checked);
+   try{localStorage.setItem(CHECKLIST_KEY,JSON.stringify(state));}catch(_){}
+   renderLedger();
+  });
+ });
+}
+$('hubLogBtn').addEventListener('click',()=>{
+ if(!Number.isFinite(liveState.aqi)){showToast('A station AQI is required before logging a check-in.');return;}
+ addLedgerEntry({title:`Live Check-in · ${liveState.city} (AQI ${liveState.aqi})`,detail:`Station: ${liveState.stationName||'N/A'} · ${liveState.category} · Main: ${liveState.mainPollutant} · observed reading; no exposure reduction added`});
+ showToast('Live AQI reading logged to Impact Ledger.');
+});
+$('logCheckinBtn').addEventListener('click',()=>$('hubLogBtn').click());
+$('simCommitBtn').addEventListener('click',()=>{
+ simulate();
+ const s=liveState.sim;if(!s)return;
+ addLedgerEntry({title:`Committed: ${s.label}`,detail:`${s.days} days/mo · station AQI anchor ${liveState.aqi??'unavailable'} · +${s.co2Kg} kg estimated CO₂ & ${s.exposureSaved??'unavailable'} illustrative AQI·h`,co2Kg:s.co2Kg,trips:s.scenario==='energy'||s.scenario==='waste'?0:s.days,energyKwh:s.scenario==='energy'?s.days*2:0,exposureSaved:s.exposureSaved||0});
+ showToast('Scenario committed to Impact Ledger.');
+});
+$('logRouteBtn').addEventListener('click',()=>{
+ const r=liveState.route;
+ if(!r){showToast('Compare a route first to log this trip.');return;}
+ const dist=r?r.distKm:10;
+ const co2=Number((dist*0.12).toFixed(2));
+ addLedgerEntry({title:`Clean Metro/Carpool Trip (${dist} km)`,detail:`${r.from} → ${r.to} · Endpoint CPCB anchors ${r.startAqi??'—'} / ${r.endAqi??'—'} AQI · estimated route CO₂ ${co2} kg · endpoint readings do not measure corridor exposure`,co2Kg:co2,trips:1});
+ showToast('Clean commute logged to Impact Ledger.');
+});
+$('exportLedgerBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(loadLedger(),null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aeris-impact-ledger.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+$('resetLedgerBtn').addEventListener('click',()=>{
+ saveLedger({co2Kg:0,trips:0,energyKwh:0,exposureSaved:0,exposureUnits:'aqi-hours-v2',entries:[]});
+ renderLedger();
+ showToast('Impact Ledger reset.');
+});
+
+// ---------------------------------------------------------------------------
+// TAB 7: COMMUNITY (LIVE CITY-WIDE CPCB STATION NETWORK)
+// ---------------------------------------------------------------------------
+const COMM_KEY='aeris:community-v1';
+function loadCommunityState(){
+ try{const raw=localStorage.getItem(COMM_KEY);if(raw)return JSON.parse(raw);}catch(_){}
+ return {joined:[],notes:[]};
+}
+function saveCommunityState(s){try{localStorage.setItem(COMM_KEY,JSON.stringify(s));}catch(_){}}
+function renderCommunity(){
+ const cs=liveState.cityStats;
+ $('commCityLabel').textContent=cityForLocation($('location').value)+' CPCB network';
+ $('commStationCount').textContent=cs.count?`${cs.reporting}/${cs.count}`:'—';
+ $('commMeanAqi').textContent=cs.meanAqi!==null?String(cs.meanAqi):'—';
+ $('commMeanAqi').style.color=colourForCategory(categoryForAqi(cs.meanAqi));
+ $('commMeanCat').textContent=cs.meanAqi!==null?categoryForAqi(cs.meanAqi)+' (city average)':'Awaiting stations';
+ $('commBestAqi').textContent=cs.best?String(cs.best.aqi):'—';
+ $('commBestStation').textContent=cs.best?cs.best.name:'—';
+ $('commWorstAqi').textContent=cs.worst?String(cs.worst.aqi):'—';
+ $('commWorstAqi').style.color=cs.worst?colourForCategory(categoryForAqi(cs.worst.aqi)):'#617568';
+ $('commWorstStation').textContent=cs.worst?cs.worst.name:'—';
+
+ const bandColors={Good:'#16834a',Satisfactory:'#2da668',Moderate:'#ca9a04',Poor:'#d97706','Very Poor':'#dc5226',Severe:'#b91c1c'};
+ const total=Math.max(1,cs.reporting||0);
+ $('commBandSummary').textContent=cs.reporting?`${cs.reporting} reporting stations`:'Awaiting data';
+ $('commBandBar').innerHTML=cs.reporting?Object.entries(cs.bands).filter(([,v])=>v>0).map(([k,v])=>`<span title="${k}: ${v}" style="width:${(v/total*100).toFixed(1)}%;background:${bandColors[k]}"></span>`).join(''):'';
+ $('commBandLegend').textContent=cs.reporting?Object.entries(cs.bands).filter(([,v])=>v>0).map(([k,v])=>`${k}: ${v}`).join(' · '):'Waiting for city-wide CPCB station list…';
+
+ const list=cs.stations||[];
+ const picks=list.length>10?[...list.slice(0,5),...list.slice(-5).reverse()]:list;
+ $('commStationList').innerHTML=picks.length
+  ?picks.map(s=>`<button class="station-row" type="button" onclick="selectStationByIndex(${s.index})"><div><b>${escapeHtml(s.name)}</b><div class="small muted">Main: ${escapeHtml(s.main)} · ${s.updated?escapeHtml(fmtTime(s.updated)):''}</div></div><span class="pill" style="background:${colourForCategory(categoryForAqi(s.aqi))}22;color:${colourForCategory(categoryForAqi(s.aqi))}">AQI ${s.aqi} · ${escapeHtml(categoryForAqi(s.aqi))}</span></button>`).join('')
+  :'<div class="small muted">No city stations loaded yet.</div>';
+
+ const commState=loadCommunityState();
+  const hasMean=Number.isFinite(cs.meanAqi);
+  const mean=hasMean?cs.meanAqi:null;
+ const mainP=liveState.mainPollutant||'PM2.5';
+ const challenges=[
+   {id:'no-idle',title:'No-idling awareness at schools & gates',tag:!hasMean?'AWAITING DATA':mainP.includes('NO2')||mean>150?'PRIORITY TODAY':'ACTIVE',desc:'Encourage turning off vehicle engines during >30s drops/pickups.'},
+   {id:'clean-commute',title:'Clean commute carpool & metro week',tag:!hasMean?'AWAITING DATA':mean>200?'HIGH IMPACT':'ACTIVE',desc:'Shift solo car/2W trips to metro or shared rides on elevated-AQI days.'},
+   {id:'dust-watch',title:'Dust suppression & zero open burning watch',tag:!hasMean?'AWAITING DATA':mainP.includes('PM10')||mean>200?'PRIORITY TODAY':'ACTIVE',desc:'Report uncovered construction dust and prevent leaf/waste burning in RWAs.'}
+ ];
+ $('commJoinedCount').textContent=`${commState.joined.length} joined`;
+ $('commChallenges').innerHTML=challenges.map(c=>{
+  const isJoined=commState.joined.includes(c.id);
+  return `<div class="action"><div class="row"><b>${escapeHtml(c.title)}</b><span class="pill">${escapeHtml(c.tag)}</span></div><p class="small muted">${escapeHtml(c.desc)}</p><button class="secondary" type="button" ${isJoined?'disabled':''} onclick="joinChallenge('${c.id}')">${isJoined?'Joined ✓':'Join challenge'}</button></div>`;
+ }).join('');
+
+ $('commNotesList').innerHTML=commState.notes.length
+  ?commState.notes.slice(0,15).map(n=>`<div class="history-item"><div><b>${escapeHtml(n.note)}</b><div class="muted">${escapeHtml(n.city)} · Live AQI ${n.aqi??'—'} (${escapeHtml(n.station||'N/A')})</div></div><span class="pill">${escapeHtml(n.time)}</span></div>`).join('')
+  :'<div class="small muted" style="margin-top:8px">No local observations logged yet.</div>';
+}
+window.selectStationByIndex=idx=>{
+ const select=$('station');
+ if(stationRecords[idx]){select.value=String(idx);select.dispatchEvent(new Event('change'));go('home');showToast('Switched to '+stationName(stationRecords[idx],idx));}
+};
+window.joinChallenge=id=>{
+ const st=loadCommunityState();
+ if(!st.joined.includes(id)){st.joined.push(id);saveCommunityState(st);addLedgerEntry({title:'Joined Community Challenge: '+id,detail:liveState.city+' · CPCB AQI '+(liveState.aqi??'unavailable')+' · joined action challenge'});renderCommunity();}
+};
+$('commLogForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const note=$('commNoteInput').value.trim();if(!note)return;
+ const st=loadCommunityState();
+ st.notes=[{note,city:liveState.city,station:liveState.stationName,aqi:liveState.aqi,time:new Date().toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'})},...(st.notes||[])].slice(0,40);
+ saveCommunityState(st);
+ $('commNoteInput').value='';
+ renderCommunity();
+ showToast('Observation logged with live AQI tag.');
+});
+
+// ---------------------------------------------------------------------------
+// REAL LLM CLIENT + LIVE CONTEXT INJECTION (MULTI-PROVIDER)
+// ---------------------------------------------------------------------------
+const LLM_KEY='aeris:llm-config-v1';
+let sessionLlmApiKey='';
+let llmKeyMigrationNotice='';
+let llmModelMigrationNotice='';
+const PROVIDER_DEFAULTS={
+ gemini:{model:'gemini-3.8-flash',endpoint:'',needsKey:true},
+ groq:{model:'llama-3.3-70b-versatile',endpoint:'https://api.groq.com/openai/v1/chat/completions',needsKey:true},
+ openrouter:{model:'openrouter/free',endpoint:'https://openrouter.ai/api/v1/chat/completions',needsKey:true},
+ openai:{model:'gpt-4o-mini',endpoint:'https://api.openai.com/v1/chat/completions',needsKey:true},
+ anthropic:{model:'claude-3-5-haiku-latest',endpoint:'https://api.anthropic.com/v1/messages',needsKey:true},
+ ollama:{model:'llama3.2',endpoint:'http://localhost:11434/v1/chat/completions',needsKey:false}
+};
+
+function loadLlmConfig(){
+ let stored=null;
+ try{
+  const raw=localStorage.getItem(LLM_KEY);
+  if(raw)stored=JSON.parse(raw);
+  if(stored&&Object.prototype.hasOwnProperty.call(stored,'apiKey')){
+   delete stored.apiKey;
+   try{localStorage.setItem(LLM_KEY,JSON.stringify(stored));}
+   catch(_){try{localStorage.removeItem(LLM_KEY);}catch(__){}}
+   llmKeyMigrationNotice='A key saved by the older version was removed from browser storage. Re-enter it for this tab.';
+  }
+ }catch(_){stored=null;}
+ const provider=PROVIDER_DEFAULTS[stored?.provider]?stored.provider:'gemini';
+ const defaults=PROVIDER_DEFAULTS[provider];
+ let model=String(stored?.model||defaults.model);
+ if(provider==='gemini'&&model==='gemini-2.5-flash'){model='gemini-3.8-flash';llmModelMigrationNotice='Updated the old Gemini model to gemini-3.8-flash.';}
+ if(provider==='openrouter'&&model==='google/gemini-2.5-flash'){model='openrouter/free';llmModelMigrationNotice='Updated OpenRouter to its free-model router.';}
+ return {provider,model,endpoint:String(stored?.endpoint||defaults.endpoint||''),apiKey:sessionLlmApiKey};
+}
+function saveLlmConfig(cfg){
+ sessionLlmApiKey=String(cfg.apiKey||'').trim();
+ const provider=PROVIDER_DEFAULTS[cfg.provider]?cfg.provider:'gemini';
+ const safeConfig={provider,model:String(cfg.model||PROVIDER_DEFAULTS[provider].model),endpoint:String(cfg.endpoint||'')};
+ try{localStorage.setItem(LLM_KEY,JSON.stringify(safeConfig));}catch(_){}
+}
+function isLlmReady(cfg=loadLlmConfig()){
+ if(cfg.provider==='ollama')return Boolean((cfg.endpoint||'').trim()&&(cfg.model||'').trim());
+ return Boolean((cfg.apiKey||'').trim()&&(cfg.model||'').trim());
+}
+function syncLlmUi(){
+ const cfg=loadLlmConfig();
+ $('llmProvider').value=cfg.provider;
+ $('llmModel').value=cfg.model;
+ $('llmEndpoint').value=cfg.endpoint;
+ $('llmKey').value=cfg.apiKey||'';
+ $('llmEndpointWrap').hidden=cfg.provider!=='ollama';
+ $('llmKeyWrap').hidden=cfg.provider==='ollama';
+ const ready=isLlmReady(cfg);
+ $('llmBadge').textContent=ready?'CONNECTED':'SETUP NEEDED';
+ $('llmBadge').className='pill'+(ready?'':' warn');
+ $('llmSummaryText').textContent=ready?`(${cfg.provider.toUpperCase()} · ${cfg.model})`:'(Not configured yet — connect Gemini, Groq, OpenRouter, OpenAI, Claude, or Ollama)';
+ $('aiHeaderPill').textContent=ready?`✨ AI: ${cfg.provider.toUpperCase()}`:'⚙ Connect LLM';
+ $('aiHeaderPill').classList.toggle('connected',ready);
+ if(llmKeyMigrationNotice)$('llmStatusMsg').textContent=llmKeyMigrationNotice;
+ else if(llmModelMigrationNotice)$('llmStatusMsg').textContent=llmModelMigrationNotice;
+ if(ready)$('llmConfigDetails').removeAttribute('open');
+}
+$('llmProvider').addEventListener('change',e=>{
+ const p=e.target.value,def=PROVIDER_DEFAULTS[p]||PROVIDER_DEFAULTS.gemini;
+ sessionLlmApiKey='';
+ const cfg={provider:p,model:def.model,endpoint:def.endpoint||'',apiKey:''};
+ saveLlmConfig(cfg);
+ $('llmModel').value=def.model;
+ $('llmEndpoint').value=def.endpoint||'';
+ $('llmKey').value='';
+ $('llmEndpointWrap').hidden=p!=='ollama';
+ $('llmKeyWrap').hidden=p==='ollama';
+ $('llmStatusMsg').textContent='Provider changed. The previous session key was cleared; enter a key for the selected provider.';
+});
+$('llmToggleKeyBtn').addEventListener('click',()=>{
+ const inp=$('llmKey');const show=inp.type==='password';
+ inp.type=show?'text':'password';$('llmToggleKeyBtn').textContent=show?'Hide':'Show';
+});
+$('llmClearBtn').addEventListener('click',()=>{
+ const cfg=loadLlmConfig();cfg.apiKey='';saveLlmConfig(cfg);syncLlmUi();
+ $('llmStatusMsg').textContent='API key cleared from this tab.';
+});
+
+async function fetchLlm(url,options,retries=0){
+ for(let attempt=0;attempt<=retries;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+  let res;
+  try{res=await fetch(url,{...options,signal:controller.signal,credentials:'omit',cache:'no-store'});}
+  catch(error){if(error?.name==='AbortError')throw new Error('AI provider request timed out after 45 seconds.');throw error;}
+  finally{clearTimeout(timer);}
+  if((res.status===503||res.status===504)&&attempt<retries){await new Promise(resolve=>setTimeout(resolve,800*Math.pow(2,attempt)));continue;}
+  return res;
+ }
+}
+async function readLlmResponse(res,provider){
+ let data;
+ try{data=await res.json();}catch(_){throw new Error(`${provider} returned unreadable JSON (HTTP ${res.status}).`);}
+ if(!res.ok){
+  if(provider==='Gemini'&&res.status===503)throw new Error('Gemini is temporarily overloaded (HTTP 503). Aeris retried twice; this is a provider capacity issue, so keep your key and try again shortly.');
+  if(provider==='Gemini'&&res.status===429)throw new Error('Gemini free-tier quota or rate limit reached (HTTP 429). Check AI Studio usage, then wait for the limit to reset or choose another provider.');
+  throw new Error(data?.error?.message||`${provider} HTTP ${res.status}`);
+ }
+ return data;
+}
+
+function buildLiveContextPrompt(){
+ const p=liveState.pollutants||{};
+ const pStr=['pm25','pm10','no2','so2','o3','co','nh3'].map(k=>`${k.toUpperCase()}=${p[k]?.avg??'N/A'}`).join(', ');
+ const cs=liveState.cityStats||{};
+ const ex=liveState.exposure;
+ const rt=liveState.route;
+ const sm=liveState.sim;
+ return [
+  `LIVE ENVIRONMENTAL SNAPSHOT (as of ${new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST):`,
+  `- Selected Location: ${liveState.city} | CPCB Station: ${liveState.stationName||'Not loaded'}`,
+  `- CPCB National AQI: ${liveState.aqi??'N/A'} (${liveState.category}) | Main Pollutant: ${liveState.mainPollutant} | Station Updated: ${liveState.updated||'N/A'}`,
+  `- CPCB Pollutant Sub-Indices (0-500 scale): ${pStr}`,
+  `- City-Wide CPCB Network: ${cs.reporting||0}/${cs.count||0} stations reporting, City Mean AQI=${cs.meanAqi??'N/A'}, Cleanest=${cs.best?cs.best.name+' ('+cs.best.aqi+')':'N/A'}, Highest=${cs.worst?cs.worst.name+' ('+cs.worst.aqi+')':'N/A'}`,
+  `- Measurement policy: No weather or pollution forecast model is used. Do not infer missing readings or treat AI output as a measurement.`,
+  ex?`- Exposure Twin: illustrative relative daily index=${showNum(ex.dailyAqiHours,0)} AQI·h; relative change ${ex.savedPct}% vs. the unmitigated station anchor under user-selected factors; share Commute ${ex.shares.commute}% / Work ${ex.shares.work}% / Home ${ex.shares.home}% / Outdoor ${ex.shares.outdoor}%. Not a measured dose.`:'- Exposure Twin: not calculated yet',
+  rt?`- Latest Clean-Air Route: ${rt.from} -> ${rt.to} (${rt.distKm} km, estimated drive ${rt.driveMin} min, illustrative metro ${rt.metroMin} min, Origin CPCB AQI ${rt.startAqi??'N/A'}, Destination CPCB AQI ${rt.endAqi??'N/A'}). Endpoint readings do not measure the full corridor.`:'- Latest Clean-Air Route: not run yet',
+  sm?`- Latest What-If Simulation: ${sm.label} (${sm.days} d/mo, ${sm.km} km) -> estimated ${sm.co2Kg} kg CO2/mo and ${sm.exposureSaved??'not calculated'} illustrative AQI·h index points; factors are assumptions.`:''
+ ].filter(Boolean).join('\n');
+}
+
+async function callRealLlm(messages,systemExtra=''){
+ const cfg=loadLlmConfig();
+ if(!isLlmReady(cfg))throw new Error('NO_LLM_KEY');
+ const systemPrompt=`You are the Aeris AI Copilot — an expert environmental health, air-quality data, and clean-mobility advisor for Indian cities.
+Rules:
+1. Ground answers in observed CPCB station readings and clearly identify the selected station and timestamp when useful.
+2. Never fabricate measurements or forecasts; if a value is N/A, state that clearly. No weather or air-quality forecast model is connected.
+3. Explain that Exposure Twin and route scores are illustrative comparisons, not concentrations, measured corridor AQI, inhaled doses, or health estimates.
+4. For routes, describe the public OSRM durations as approximate driving-time estimates and the metro/bike mode times as illustrative.
+5. Keep advice concise, practical, structured with short bullets, and include a brief medical disclaimer only when health decisions are discussed.
+
+${buildLiveContextPrompt()}
+${systemExtra?'\n'+systemExtra:''}`;
+
+ const p=cfg.provider,model=cfg.model.trim(),key=cfg.apiKey.trim();
+ if(p==='gemini'){
+  const input=messages.map(m=>`${m.role==='assistant'?'Assistant':'User'}: ${m.content}`).join('\n\n');
+  const res=await fetchLlm('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model,input,system_instruction:systemPrompt,generation_config:{temperature:0.45,max_output_tokens:900},store:false})},2);
+  const data=await readLlmResponse(res,'Gemini');
+  const text=(data?.steps||[]).filter(step=>step?.type==='model_output').flatMap(step=>step.content||[]).filter(part=>part?.type==='text').map(part=>part.text||'').join('').trim();
+  if(!text)throw new Error('Gemini returned an empty response.');
+  return text;
+ }
+ if(p==='anthropic'){
+  const res=await fetchLlm('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:900,system:systemPrompt,messages:messages.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))})});
+  const data=await readLlmResponse(res,'Anthropic');
+  return (data?.content||[]).map(c=>c.text||'').join('')||'Empty response.';
+ }
+ // OpenAI-compatible: groq, openrouter, openai, ollama
+ const endpoint=p==='ollama'?(cfg.endpoint||'http://localhost:11434/v1/chat/completions').trim():PROVIDER_DEFAULTS[p].endpoint;
+ const headers={'Content-Type':'application/json'};
+ if(key)headers['Authorization']=`Bearer ${key}`;
+ if(p==='openrouter'){headers['HTTP-Referer']=location.href;headers['X-Title']='Aeris Air Intelligence';}
+ const res=await fetchLlm(endpoint,{method:'POST',headers,body:JSON.stringify({model,temperature:0.45,max_tokens:900,messages:[{role:'system',content:systemPrompt},...messages]})});
+ const data=await readLlmResponse(res,'LLM provider');
+ const text=data?.choices?.[0]?.message?.content||'';
+ if(!text)throw new Error('LLM returned an empty response.');
+ return text;
+}
+
+$('llmTestBtn').addEventListener('click',async()=>{
+ const cfg={provider:$('llmProvider').value,model:$('llmModel').value.trim(),endpoint:$('llmEndpoint').value.trim(),apiKey:$('llmKey').value.trim()};
+ saveLlmConfig(cfg);syncLlmUi();
+ if(!isLlmReady(cfg)){$('llmStatusMsg').textContent='Please enter an API key (or Ollama endpoint) and model name.';return;}
+ $('llmTestBtn').disabled=true;$('llmTestBtn').textContent='Testing…';
+ $('llmStatusMsg').textContent='Sending live test prompt to '+cfg.provider+'…';
+ const t0=performance.now();
+ try{
+  const reply=await callRealLlm([{role:'user',content:'Reply in one short sentence confirming connection and state the current CPCB station and AQI from the live snapshot.'}]);
+  const ms=Math.round(performance.now()-t0);
+  $('llmStatusMsg').textContent=`Connected (${ms} ms): ${reply.slice(0,140)}`;
+  showToast('Real LLM connected and verified!');
+ }catch(err){
+  $('llmStatusMsg').textContent='Connection failed: '+err.message;
+  $('llmConfigDetails').setAttribute('open','');
+ }finally{
+  $('llmTestBtn').disabled=false;$('llmTestBtn').textContent='Save & Test LLM Connection';
+ }
+});
+
+function buildLiveFallbackAnswer(q){
+ const aqi=liveState.aqi,cat=liveState.category,st=liveState.stationName||liveState.city;
+ const t=q.toLowerCase();
+ let core='';
+ if(t.includes('window')||t.includes('ventilat')||t.includes('time')||t.includes('exercis')){
+  core=`The selected station **${st}** reports CPCB AQI **${aqi??'not available'} (${cat})**. This app has no hourly pollution forecast, so it cannot identify a cleanest time window. Refresh the station reading and check official local alerts before planning strenuous outdoor activity.`;
+ }else if(t.includes('route')||t.includes('commut')||t.includes('metro')||t.includes('travel')){
+  const r=liveState.route;
+  core=r?`For **${r.from} → ${r.to} (${r.distKm} km)**, the route tool found endpoint station AQI values **${r.startAqi??'unavailable'} / ${r.endAqi??'unavailable'}**. It compares modes with illustrative duration and exposure factors; these endpoint readings do not measure the full route. Check local transit schedules for actual travel times.`
+   :`The selected station **${st}** reports CPCB AQI **${aqi??'not available'} (${cat})**. Open **Clean-Air Routes** to geocode a route and check nearby endpoint stations.`;
+ }else if(t.includes('pollutant')||t.includes('aqi')||t.includes('child')||t.includes('outdoor')){
+  core=`**Observed station:** ${st} reports **CPCB AQI ${aqi??'not available'} (${cat})**. Main reported pollutant: **${liveState.mainPollutant}**.\n- ${guidanceForAqi(aqi).body}\n- CPCB values describe that monitoring station, not every street nearby. Follow official alerts for time-sensitive advice.`;
+ }else{
+  core=`**Observed snapshot (${st}):** CPCB AQI **${aqi??'not available'} (${cat})**, main reported pollutant **${liveState.mainPollutant}**. The station's report time is shown in the Intelligence Hub. No forecast-model measurements are used.`;
+ }
+ return core+'\n\n*This is a local rule-based response. Connect Gemini or OpenRouter in AI Copilot for generated advice; the provider requires your own key.*';
+}
+
+async function runTabAiBrief(btnId,outId,userPrompt,fallbackFn){
+ const btn=$(btnId),out=$(outId);
+ btn.disabled=true;const prev=btn.textContent;btn.textContent='✨ Thinking with live data…';
+ out.hidden=false;out.innerHTML='<div class="small muted">Generating live-data Gen-AI analysis…</div>';
+ try{
+  let md;
+  if(isLlmReady()){
+   md=await callRealLlm([{role:'user',content:userPrompt}]);
+   out.innerHTML=`<h4><span>✨ Gen-AI Live Briefing (${escapeHtml(loadLlmConfig().model)})</span><span class="pill">LIVE DATA GROUNDED</span></h4><div class="ai-insight-content">${renderMarkdown(md)}</div>`;
+  }else{
+   md=fallbackFn();
+   out.innerHTML=`<h4><span>✨ Live-Data Insight (Connect LLM in Copilot for full Gen-AI)</span><button class="secondary" type="button" style="min-height:30px;padding:4px 9px;font-size:11px" onclick="go('copilot')">Connect LLM</button></h4><div class="ai-insight-content">${renderMarkdown(md)}</div>`;
+  }
+ }catch(err){
+  out.innerHTML=`<h4><span>⚠ LLM Request Error</span></h4><div class="small">${escapeHtml(err.message)}. Check your API key or model in AI Copilot.</div>`;
+ }finally{
+  btn.disabled=false;btn.textContent=prev;
+ }
+}
+
+$('hubAiBtn').addEventListener('click',()=>runTabAiBrief('hubAiBtn','hubAiOutput',
+ 'Give a concise 4-bullet action briefing based only on the observed selected CPCB station AQI and reported pollutant sub-indices. Do not invent weather or a cleanest time window.',
+ ()=>buildLiveFallbackAnswer('analyze pollutants and cleanest window')
+));
+$('expAiBtn').addEventListener('click',()=>runTabAiBrief('expAiBtn','expAiOutput',
+ "Analyze the user's relative AQI-hours scenario. Treat the index as illustrative, not a measured concentration, dose, or health estimate. Suggest three behavior comparisons without forecasting pollution.",
+ ()=>`The relative scenario is **${liveState.exposure?showNum(liveState.exposure.dailyAqiHours,0)+' AQI·h/day':'not available'}** under the current settings. Compare the largest share (**Commute ${liveState.exposure?.shares.commute??'—'}%** / **Workplace ${liveState.exposure?.shares.work??'—'}%**) by changing one setting at a time. This is not a measured dose.`
+));
+$('routeAiBtn').addEventListener('click',()=>runTabAiBrief('routeAiBtn','routeAiOutput',
+ 'Advise on the latest route comparison using distance, approximate road routing, and CPCB endpoint readings. State that endpoint readings do not measure corridor air or actual metro schedules.',
+ ()=>buildLiveFallbackAnswer('advise on my route')
+));
+$('simAiBtn').addEventListener('click',()=>runTabAiBrief('simAiBtn','simAiOutput',
+ 'Evaluate the latest scenario. Separate estimated CO2 from assumed behavior factors and the illustrative AQI-hours score. Suggest two practical complementary actions; do not describe the score as a measurement.',
+ ()=>`This scenario estimates **${liveState.sim?.co2Kg??'—'} kg CO₂/month** and shifts an illustrative index by **${liveState.sim?.exposureSaved??'—'} AQI·h points/month** at the observed station AQI. Factors are assumptions; no personal dose is measured.`
+));
+$('impactAiBtn').addEventListener('click',()=>runTabAiBrief('impactAiBtn','impactAiOutput',
+ 'Review the user\'s Impact Ledger progress and checklist completion against today\'s live AQI, and suggest one realistic 7-day clean-air goal.',
+ ()=>{
+  const l=loadLedger();
+  return `You have logged **${Number(l.co2Kg||0).toFixed(1)} kg estimated CO₂ avoided**, **${l.trips||0} clean trips**, and **${Math.round(l.exposureSaved||0)} illustrative AQI·h index points**. Keep logging observed CPCB check-ins and choose a realistic clean-air action for the next week.`;
+ }
+));
+$('commAiBtn').addEventListener('click',()=>runTabAiBrief('commAiBtn','commAiOutput',
+ 'Draft a short, ready-to-share RWA / School Clean-Air Advisory notice for today using the live City-Wide CPCB Network stats (mean AQI, cleanest vs highest station, dominant pollutant) with 3 practical community actions.',
+ ()=>{
+  const cs=liveState.cityStats;
+  return `**${liveState.city} Clean-Air Advisory (Live CPCB Network):**\n- **City Average AQI:** ${cs.meanAqi??'N/A'} (${categoryForAqi(cs.meanAqi)}) across ${cs.reporting||0} reporting stations (Peak: ${cs.worst?cs.worst.name+' '+cs.worst.aqi:'N/A'}).\n- **Recommended RWA/School Actions:** Enforce zero gate idling, shift strenuous outdoor school assemblies indoors if AQI > 200, and suppress sweeping/construction dust.`;
+ }
+));
+
+// Chat form (multi-turn real LLM)
+const chatHistory=[];
+$('chatResetBtn').addEventListener('click',()=>{
+ chatHistory.length=0;
+ $('chatbox').innerHTML='<div class="chat">Conversation cleared. Ask about the latest station reading, route options, personal scenarios, or community actions.</div>';
+});
+function ask(q){$('question').value=q;$('chatform').requestSubmit();}
+$('chatform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const q=$('question').value.trim();if(!q)return;
+ const box=$('chatbox');
+ const u=document.createElement('div');u.className='chat user';u.textContent=q;box.appendChild(u);
+ $('question').value='';
+  const r=document.createElement('div');r.className='chat';r.textContent=isLlmReady()?'Asking your selected AI provider with current station context…':'Preparing a local station-based answer…';
+ box.appendChild(r);box.scrollTop=box.scrollHeight;
+ $('chatSendBtn').disabled=true;
+
+ chatHistory.push({role:'user',content:q});
+ const recentHistory=chatHistory.slice(-10);
+ try{
+  let answer;
+  if(isLlmReady()){
+   answer=await callRealLlm(recentHistory);
+  }else{
+   answer=buildLiveFallbackAnswer(q);
+  }
+  chatHistory.push({role:'assistant',content:answer});
+  r.innerHTML=renderMarkdown(answer);
+ }catch(err){
+  r.innerHTML=`<strong>LLM error:</strong> ${escapeHtml(err.message)}<br><span class="small muted">Check your API key/model in the setup panel above. Live fallback:</span>`+renderMarkdown(buildLiveFallbackAnswer(q));
+ }finally{
+  $('chatSendBtn').disabled=false;
+  box.scrollTop=box.scrollHeight;
+ }
+});
+
+// ---------------------------------------------------------------------------
+// SYNC ALL TABS WHENEVER LIVE DATA UPDATES
+// ---------------------------------------------------------------------------
+function syncAllTabsWithLiveData(){
+ updateExposureTwin();
+ simulate();
+ renderCommunity();
+ renderLedger();
+ $('llmContextPreview').textContent=buildLiveContextPrompt();
+ $('chatLiveTag').textContent=`LIVE: ${liveState.city} · AQI ${liveState.aqi??'—'}`;
+}
+
+// ---------------------------------------------------------------------------
+// SHARE, EXPORT, GEOLOCATION & LIFECYCLE
+// ---------------------------------------------------------------------------
+function currentReadingText(){
+ return `Aeris observed air-quality snapshot\nLocation: ${$('location').value}\nStation: ${$('stationTitle').textContent}\nIndia CPCB AQI: ${$('aqi').textContent} (${$('aqiCategory').textContent})\nMain reported pollutant: ${liveState.mainPollutant}\nPM2.5 sub-index: ${$('pm25').textContent}\nPM10 sub-index: ${$('pm10').textContent}\nReported: ${$('aqiReadingMeta').textContent}\nNo model forecast included.\n${location.href}`;
+}
+$('shareBtn').addEventListener('click',async()=>{
+ const text=currentReadingText();
+ try{
+  if(navigator.share){await navigator.share({title:'Aeris observed air snapshot',text});showToast('Share sheet opened.');}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);showToast('Live reading copied to clipboard.');}
+  else showToast('Sharing unsupported in this browser.');
+ }catch(e){if(e.name!=='AbortError')showToast('Could not share reading.');}
+});
+$('exportBtn').addEventListener('click',()=>{
+ const rows=[
+  ['Parameter','Value','Unit','Source'],
+  ['India AQI',$('aqi').textContent,'index','CPCB station'],
+  ['AQI category',$('aqiCategory').textContent,'','CPCB station'],
+  ['Main pollutant',liveState.mainPollutant,'','CPCB station'],
+  ['PM2.5 sub-index',$('pm25').textContent,'sub-index','CPCB station'],
+  ['PM10 sub-index',$('pm10').textContent,'sub-index','CPCB station'],
+  ['NO2 sub-index',$('no2').textContent,'sub-index','CPCB station'],
+  ['SO2 sub-index',$('so2').textContent,'sub-index','CPCB station'],
+  ['O3 sub-index',$('o3').textContent,'sub-index','CPCB station'],
+  ['CO sub-index',$('co').textContent,'sub-index','CPCB station'],
+  ['NH3 sub-index',$('nh3').textContent,'sub-index','CPCB station'],
+  ['Station',$('stationTitle').textContent,'','CPCB station'],
+  ['Station reported time',$('aqiReadingMeta').textContent,'','CPCB station']
+ ];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='urban-air-quality-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ showToast('Live air-quality snapshot exported.');
+});
+
+$('refreshBtn').addEventListener('click',refreshLiveData);
+$('locateBtn').addEventListener('click',()=>{
+ if(!navigator.geolocation){setLiveStatus('This browser does not support device location.','LOCATION ERROR','error');return}
+ $('locateBtn').disabled=true;$('locateBtn').textContent='Locating…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoordinates=[pos.coords.latitude,pos.coords.longitude];
+  try{localStorage.setItem('aeris:last-context','geo');localStorage.setItem('aeris:last-label','Last device location');}catch(_){}
+  $('stationTitle').textContent='Finding nearest CPCB stations…';
+  refreshLiveData();
+  $('locateBtn').disabled=false;$('locateBtn').textContent='◎ Use my location';
+ },err=>{
+  setLiveStatus(err.code===1?'Location permission denied. Select a city manually.':'Could not obtain device location.','LOCATION UNAVAILABLE','error');
+  $('locateBtn').disabled=false;$('locateBtn').textContent='◎ Use my location';
+ },{enableHighAccuracy:false,timeout:12000,maximumAge:180000});
+});
+$('location').addEventListener('change',()=>{
+ userCoordinates=null;
+ const city=$('location').value;
+ try{localStorage.setItem('aeris:selected-city',city);localStorage.setItem('aeris:last-context','city:'+aerisSlug(city));}catch(_){}
+ const pair=CITY_SAMPLE_ROUTES[city];
+ if(pair){$('from').value=pair[0];$('to').value=pair[1];compareLiveRoutes();}
+ refreshLiveData();
+});
+
+window.addEventListener('offline',()=>restoreCachedFeeds());
+window.addEventListener('online',()=>{setOfflineBanner('online');refreshLiveData();});
+
+initAerisInstall();
+registerAerisServiceWorker();
+initChecklist();
+syncLlmUi();
+renderLedger();
+// Set initial route pair matching selected city and run initial live fetches
+{
+ const pair=CITY_SAMPLE_ROUTES[$('location').value];
+ if(pair){$('from').value=pair[0];$('to').value=pair[1];}
+}
+if(!navigator.onLine)restoreCachedFeeds();
+else{refreshLiveData();compareLiveRoutes();}
+
+refreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine)refreshLiveData();},15*60*1000);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&navigator.onLine&&(Date.now()-lastRefreshAt>5*60*1000))refreshLiveData();
+});
+</script>
+</body>
+</html>
