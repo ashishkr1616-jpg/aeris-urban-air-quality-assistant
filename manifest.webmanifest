@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Aeris Air Intelligence",
-  "short_name": "Aeris",
+  "name": "Urban Air Quality Assistant",
+  "short_name": "Urban Air",
   "description": "Observed city air readings, clean-air tools, and optional AI guidance with offline access to saved readings.",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#edf4fc",
-  "theme_color": "#eef5ff",
+  "background_color": "#f3faf4",
+  "theme_color": "#f3faf4",
   "categories": [
     "health",
     "utilities"
