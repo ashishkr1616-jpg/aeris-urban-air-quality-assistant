@@ -2,7 +2,7 @@
  * Caches the app shell so the interface opens without a network connection.
  * Live measurements are saved separately by the page in IndexedDB.
  */
-const CACHE_NAME = 'aeris-app-shell-v3.1.0';
+const CACHE_NAME = 'aeris-app-shell-v3.2.0';
 const APP_SHELL = [
   './',
   './index.html',
