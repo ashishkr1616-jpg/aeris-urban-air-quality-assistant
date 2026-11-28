@@ -566,17 +566,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,te
     <input class="field" id="llmEndpoint" value="http://localhost:11434/v1/chat/completions" placeholder="http://localhost:11434/v1/chat/completions">
    </div>
    <div id="llmKeyWrap">
-    <label for="llmKey">Provider API key (kept in this tab's memory only)</label>
+    <label for="llmKey">Provider API key</label>
     <div style="display:flex;gap:6px">
      <input class="field" id="llmKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your own API key…">
      <button class="secondary" id="llmToggleKeyBtn" type="button" style="min-width:62px">Show</button>
     </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:9px;font-size:12px">
+     <input id="llmRememberKey" type="checkbox" style="margin-top:1px;flex:0 0 auto">
+     <span><b>Remember my key on this device</b><br><span class="muted">Stores the key in this browser so it reconnects after reopening. Less secure than a private backend; anyone with access to this browser profile may be able to retrieve it. Use only on a trusted personal device.</span></span>
+    </label>
    </div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
-   <button class="btn" id="llmTestBtn" type="button">Save in this tab &amp; Test AI</button>
+   <button class="btn" id="llmTestBtn" type="button">Save &amp; Test AI</button>
    <button class="secondary" id="llmClearBtn" type="button">Clear Key</button>
-   <span class="small muted" id="llmStatusMsg">Your key is not saved in app storage. Prompts and the displayed live summary go to the selected AI provider when you use it.</span>
+   <span class="small muted" id="llmStatusMsg">By default, your key stays in this tab only. If you opt in, it is saved in this browser on this device. Prompts and the displayed live summary go to the selected AI provider when you use it.</span>
   </div>
    <p class="small muted" style="margin:10px 0 0">Free AI setup: Gemini 3.8 Flash is selected by default. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Create your Gemini key</a> · <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">check usage</a>. OpenRouter <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">manage keys</a> · <a href="https://openrouter.ai/activity" target="_blank" rel="noopener noreferrer">activity</a> is an alternative. Live CPCB, Photon, and OSRM features need no AI key. AI free quotas can change.</p>
   <p class="small muted" style="margin:7px 0 0">Gemini free-tier prompts may be used by Google to improve its products. OpenRouter's free router may send prompts to different model providers. Avoid entering private information; review the provider terms before connecting.</p>
@@ -1639,6 +1643,7 @@ $('commLogForm').addEventListener('submit',e=>{
 // REAL LLM CLIENT + LIVE CONTEXT INJECTION (MULTI-PROVIDER)
 // ---------------------------------------------------------------------------
 const LLM_KEY='aeris:llm-config-v1';
+const LLM_DEVICE_KEY='aeris:llm-device-key-v1';
 let sessionLlmApiKey='';
 let llmKeyMigrationNotice='';
 let llmModelMigrationNotice='';
@@ -1665,16 +1670,29 @@ function loadLlmConfig(){
  }catch(_){stored=null;}
  const provider=PROVIDER_DEFAULTS[stored?.provider]?stored.provider:'gemini';
  const defaults=PROVIDER_DEFAULTS[provider];
+ let rememberKey=Boolean(stored?.rememberKey),rememberedKey='';
+ if(rememberKey){
+  try{
+   const saved=JSON.parse(localStorage.getItem(LLM_DEVICE_KEY)||'null');
+   if(saved?.provider===provider&&typeof saved.apiKey==='string')rememberedKey=saved.apiKey;
+  }catch(_){}
+ }
+ if(!sessionLlmApiKey&&rememberedKey)sessionLlmApiKey=rememberedKey;
  let model=String(stored?.model||defaults.model);
  if(provider==='gemini'&&model==='gemini-2.5-flash'){model='gemini-3.8-flash';llmModelMigrationNotice='Updated the old Gemini model to gemini-3.8-flash.';}
  if(provider==='openrouter'&&model==='google/gemini-2.5-flash'){model='openrouter/free';llmModelMigrationNotice='Updated OpenRouter to its free-model router.';}
- return {provider,model,endpoint:String(stored?.endpoint||defaults.endpoint||''),apiKey:sessionLlmApiKey};
+ return {provider,model,endpoint:String(stored?.endpoint||defaults.endpoint||''),apiKey:sessionLlmApiKey,rememberKey};
 }
 function saveLlmConfig(cfg){
  sessionLlmApiKey=String(cfg.apiKey||'').trim();
  const provider=PROVIDER_DEFAULTS[cfg.provider]?cfg.provider:'gemini';
- const safeConfig={provider,model:String(cfg.model||PROVIDER_DEFAULTS[provider].model),endpoint:String(cfg.endpoint||'')};
- try{localStorage.setItem(LLM_KEY,JSON.stringify(safeConfig));}catch(_){}
+ const rememberKey=Boolean($('llmRememberKey')?.checked);
+ const safeConfig={provider,model:String(cfg.model||PROVIDER_DEFAULTS[provider].model),endpoint:String(cfg.endpoint||''),rememberKey};
+ try{
+  localStorage.setItem(LLM_KEY,JSON.stringify(safeConfig));
+  if(rememberKey&&sessionLlmApiKey) localStorage.setItem(LLM_DEVICE_KEY,JSON.stringify({provider,apiKey:sessionLlmApiKey}));
+  else localStorage.removeItem(LLM_DEVICE_KEY);
+ }catch(_){}
 }
 function isLlmReady(cfg=loadLlmConfig()){
  if(cfg.provider==='ollama')return Boolean((cfg.endpoint||'').trim()&&(cfg.model||'').trim());
@@ -1686,6 +1704,7 @@ function syncLlmUi(){
  $('llmModel').value=cfg.model;
  $('llmEndpoint').value=cfg.endpoint;
  $('llmKey').value=cfg.apiKey||'';
+ $('llmRememberKey').checked=Boolean(cfg.rememberKey);
  $('llmEndpointWrap').hidden=cfg.provider!=='ollama';
  $('llmKeyWrap').hidden=cfg.provider==='ollama';
  const ready=isLlmReady(cfg);
@@ -1706,6 +1725,8 @@ $('llmProvider').addEventListener('change',e=>{
  $('llmModel').value=def.model;
  $('llmEndpoint').value=def.endpoint||'';
  $('llmKey').value='';
+ $('llmRememberKey').checked=false;
+ try{localStorage.removeItem(LLM_DEVICE_KEY);}catch(_){}
  $('llmEndpointWrap').hidden=p!=='ollama';
  $('llmKeyWrap').hidden=p==='ollama';
  $('llmStatusMsg').textContent='Provider changed. The previous session key was cleared; enter a key for the selected provider.';
@@ -1716,7 +1737,9 @@ $('llmToggleKeyBtn').addEventListener('click',()=>{
 });
 $('llmClearBtn').addEventListener('click',()=>{
  const cfg=loadLlmConfig();cfg.apiKey='';saveLlmConfig(cfg);syncLlmUi();
- $('llmStatusMsg').textContent='API key cleared from this tab.';
+ $('llmRememberKey').checked=false;
+ try{localStorage.removeItem(LLM_DEVICE_KEY);}catch(_){}
+ $('llmStatusMsg').textContent='API key cleared from this tab and this device.';
 });
 
 async function fetchLlm(url,options,retries=0){
