@@ -1,7 +1,9 @@
-name: Deploy Urban Air Quality Assistant to GitHub Pages
+name: Quality checks and deploy Urban Air Quality Assistant
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
@@ -15,7 +17,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality:
+    name: Automated quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run regression tests
+        run: node --test tests/quality.test.mjs
+
   deploy:
+    needs: quality
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
