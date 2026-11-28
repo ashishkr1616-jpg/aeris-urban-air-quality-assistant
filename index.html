@@ -542,7 +542,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,te
 
  <details class="llm-config" id="llmConfigDetails" open>
   <summary>
-   <span>🔌 Connect your AI model <span class="small muted" id="llmSummaryText">(Gemini free-tier option is selected by default; your own key is required)</span></span>
+   <span>🔒 Shared AI Copilot <span class="small muted" id="llmSummaryText">(Public service setup pending)</span></span>
    <span class="pill" id="llmBadge">SETUP NEEDED</span>
   </summary>
   <div class="llm-grid">
@@ -578,11 +578,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,te
    </div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
-   <button class="btn" id="llmTestBtn" type="button">Save &amp; Test AI</button>
+   <button class="btn" id="llmTestBtn" type="button">Test Shared AI</button>
    <button class="secondary" id="llmClearBtn" type="button">Clear Key</button>
-   <span class="small muted" id="llmStatusMsg">By default, your key stays in this tab only. If you opt in, it is saved in this browser on this device. Prompts and the displayed live summary go to the selected AI provider when you use it.</span>
+   <span class="small muted" id="llmStatusMsg">Shared Copilot is being configured. The OpenRouter key will stay on a private server; visitors will not enter or see it.</span>
   </div>
-   <p class="small muted" style="margin:10px 0 0">Free AI setup: Gemini 3.8 Flash is selected by default. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Create your Gemini key</a> · <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">check usage</a>. OpenRouter <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">manage keys</a> · <a href="https://openrouter.ai/activity" target="_blank" rel="noopener noreferrer">activity</a> is an alternative. Live CPCB, Photon, and OSRM features need no AI key. AI free quotas can change.</p>
+   <p class="small muted" style="margin:10px 0 0">The shared AI service uses the project owner’s OpenRouter account. Visitors do not need API keys. Usage limits apply; prompts are sent to OpenRouter for AI responses.</p>
   <p class="small muted" style="margin:7px 0 0">Gemini free-tier prompts may be used by Google to improve its products. OpenRouter's free router may send prompts to different model providers. Avoid entering private information; review the provider terms before connecting.</p>
   <details class="context-preview">
     <summary style="font-size:12px;color:#28546b">📡 Inspect observed CPCB data and app context sent to AI</summary>
@@ -1642,6 +1642,7 @@ $('commLogForm').addEventListener('submit',e=>{
 // ---------------------------------------------------------------------------
 // REAL LLM CLIENT + LIVE CONTEXT INJECTION (MULTI-PROVIDER)
 // ---------------------------------------------------------------------------
+const PUBLIC_AI_ENDPOINT=''; // Set after deploying the Cloudflare Worker.
 const LLM_KEY='aeris:llm-config-v1';
 const LLM_DEVICE_KEY='aeris:llm-device-key-v1';
 let sessionLlmApiKey='';
@@ -1657,6 +1658,8 @@ const PROVIDER_DEFAULTS={
 };
 
 function loadLlmConfig(){
+ return {provider:'openrouter',model:'openrouter/free',endpoint:'',apiKey:'',rememberKey:false};
+ /* Legacy per-device configuration is disabled in public shared mode. */
  let stored=null;
  try{
   const raw=localStorage.getItem(LLM_KEY);
@@ -1684,7 +1687,9 @@ function loadLlmConfig(){
  return {provider,model,endpoint:String(stored?.endpoint||defaults.endpoint||''),apiKey:sessionLlmApiKey,rememberKey};
 }
 function saveLlmConfig(cfg){
- sessionLlmApiKey=String(cfg.apiKey||'').trim();
+ sessionLlmApiKey='';
+ return;
+ /* Legacy personal-key storage disabled in shared mode. */
  const provider=PROVIDER_DEFAULTS[cfg.provider]?cfg.provider:'gemini';
  const rememberKey=Boolean($('llmRememberKey')?.checked);
  const safeConfig={provider,model:String(cfg.model||PROVIDER_DEFAULTS[provider].model),endpoint:String(cfg.endpoint||''),rememberKey};
@@ -1695,6 +1700,7 @@ function saveLlmConfig(cfg){
  }catch(_){}
 }
 function isLlmReady(cfg=loadLlmConfig()){
+ if(PUBLIC_AI_ENDPOINT)return true;
  if(cfg.provider==='ollama')return Boolean((cfg.endpoint||'').trim()&&(cfg.model||'').trim());
  return Boolean((cfg.apiKey||'').trim()&&(cfg.model||'').trim());
 }
@@ -1707,11 +1713,13 @@ function syncLlmUi(){
  $('llmRememberKey').checked=Boolean(cfg.rememberKey);
  $('llmEndpointWrap').hidden=cfg.provider!=='ollama';
  $('llmKeyWrap').hidden=cfg.provider==='ollama';
- const ready=isLlmReady(cfg);
- $('llmBadge').textContent=ready?'CONNECTED':'SETUP NEEDED';
+ const ready=Boolean(PUBLIC_AI_ENDPOINT);
+ $('llmProvider').value='openrouter';$('llmModel').value='openrouter/free';
+ $('llmKeyWrap').hidden=true;$('llmEndpointWrap').hidden=true;
+ $('llmBadge').textContent=ready?'SHARED AI ACTIVE':'BACKEND SETUP PENDING';
  $('llmBadge').className='pill'+(ready?'':' warn');
- $('llmSummaryText').textContent=ready?`(${cfg.provider.toUpperCase()} · ${cfg.model})`:'(Not configured yet — connect Gemini, Groq, OpenRouter, OpenAI, Claude, or Ollama)';
- $('aiHeaderPill').textContent=ready?`✨ AI: ${cfg.provider.toUpperCase()}`:'⚙ Connect LLM';
+ $('llmSummaryText').textContent=ready?'(OpenRouter · shared public access)':'(Shared backend is not deployed yet)';
+ $('aiHeaderPill').textContent=ready?'✨ Shared AI Copilot':'⚙ AI setup pending';
  $('aiHeaderPill').classList.toggle('connected',ready);
  if(llmKeyMigrationNotice)$('llmStatusMsg').textContent=llmKeyMigrationNotice;
  else if(llmModelMigrationNotice)$('llmStatusMsg').textContent=llmModelMigrationNotice;
@@ -1738,7 +1746,7 @@ $('llmToggleKeyBtn').addEventListener('click',()=>{
 $('llmClearBtn').addEventListener('click',()=>{
  const cfg=loadLlmConfig();cfg.apiKey='';$('llmRememberKey').checked=false;saveLlmConfig(cfg);syncLlmUi();
  try{localStorage.removeItem(LLM_DEVICE_KEY);}catch(_){}
- $('llmStatusMsg').textContent='API key cleared from this tab and this device.';
+ $('llmStatusMsg').textContent='Shared AI uses a private server key; there is no visitor key to clear.';
 });
 
 async function fetchLlm(url,options,retries=0){
@@ -1785,7 +1793,7 @@ function buildLiveContextPrompt(){
 
 async function callRealLlm(messages,systemExtra=''){
  const cfg=loadLlmConfig();
- if(!isLlmReady(cfg))throw new Error('NO_LLM_KEY');
+ if(!PUBLIC_AI_ENDPOINT)throw new Error('The shared AI backend has not been deployed yet.');
  const systemPrompt=`You are the Aeris AI Copilot — an expert environmental health, air-quality data, and clean-mobility advisor for Indian cities.
 Rules:
 1. Ground answers in observed CPCB station readings and clearly identify the selected station and timestamp when useful.
@@ -1797,6 +1805,12 @@ Rules:
 ${buildLiveContextPrompt()}
 ${systemExtra?'\n'+systemExtra:''}`;
 
+ const proxyResponse=await fetchLlm(PUBLIC_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,system:systemPrompt})});
+ let proxyData;try{proxyData=await proxyResponse.json();}catch(_){throw new Error('Shared AI backend returned unreadable JSON.');}
+ if(!proxyResponse.ok)throw new Error(proxyData?.error||('Shared AI backend HTTP '+proxyResponse.status));
+ if(typeof proxyData?.reply!=='string'||!proxyData.reply.trim())throw new Error('Shared AI backend returned an empty response.');
+ return proxyData.reply.trim();
+ /* Direct browser-to-provider calls are disabled in shared mode. */
  const p=cfg.provider,model=cfg.model.trim(),key=cfg.apiKey.trim();
  if(p==='gemini'){
   const input=messages.map(m=>`${m.role==='assistant'?'Assistant':'User'}: ${m.content}`).join('\n\n');
@@ -1826,9 +1840,9 @@ ${systemExtra?'\n'+systemExtra:''}`;
 $('llmTestBtn').addEventListener('click',async()=>{
  const cfg={provider:$('llmProvider').value,model:$('llmModel').value.trim(),endpoint:$('llmEndpoint').value.trim(),apiKey:$('llmKey').value.trim()};
  saveLlmConfig(cfg);syncLlmUi();
- if(!isLlmReady(cfg)){$('llmStatusMsg').textContent='Please enter an API key (or Ollama endpoint) and model name.';return;}
+ if(!PUBLIC_AI_ENDPOINT){$('llmStatusMsg').textContent='Backend setup pending: deploy the Cloudflare Worker and add its URL to PUBLIC_AI_ENDPOINT.';return;}
  $('llmTestBtn').disabled=true;$('llmTestBtn').textContent='Testing…';
- $('llmStatusMsg').textContent='Sending live test prompt to '+cfg.provider+'…';
+ $('llmStatusMsg').textContent='Testing the shared OpenRouter service…';
  const t0=performance.now();
  try{
   const reply=await callRealLlm([{role:'user',content:'Reply in one short sentence confirming connection and state the current CPCB station and AQI from the live snapshot.'}]);
@@ -1839,7 +1853,7 @@ $('llmTestBtn').addEventListener('click',async()=>{
   $('llmStatusMsg').textContent='Connection failed: '+err.message;
   $('llmConfigDetails').setAttribute('open','');
  }finally{
-  $('llmTestBtn').disabled=false;$('llmTestBtn').textContent='Save & Test LLM Connection';
+  $('llmTestBtn').disabled=false;$('llmTestBtn').textContent='Test Shared AI';
  }
 });
 
@@ -1858,7 +1872,7 @@ function buildLiveFallbackAnswer(q){
  }else{
   core=`**Observed snapshot (${st}):** CPCB AQI **${aqi??'not available'} (${cat})**, main reported pollutant **${liveState.mainPollutant}**. The station's report time is shown in the Intelligence Hub. No forecast-model measurements are used.`;
  }
- return core+'\n\n*This is a local rule-based response. Connect Gemini or OpenRouter in AI Copilot for generated advice; the provider requires your own key.*';
+ return core+'\n\n*This is a local rule-based response. Shared AI Copilot will provide generated advice when the public backend is deployed.*';
 }
 
 async function runTabAiBrief(btnId,outId,userPrompt,fallbackFn){
