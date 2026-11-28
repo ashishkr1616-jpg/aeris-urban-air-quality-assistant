@@ -42,12 +42,13 @@ test('no obvious API key or private token is committed to the public HTML', () =
   assert.doesNotMatch(html, /gh[pousr]_[A-Za-z0-9]{30,}/);
 });
 
-test('LLM API keys are excluded from persistent browser configuration', () => {
-  assert.match(html, /const safeConfig=\{provider,model:[^}]+endpoint:[^}]+\}/);
-  assert.match(html, /let sessionLlmApiKey=/);
+test('shared AI uses the configured backend without a visitor-owned API key', () => {
+  assert.match(html, /const PUBLIC_AI_ENDPOINT='https:\/\/urban-air-quality-copilot\.ashishkr1616\.workers\.dev'/);
+  assert.match(html, /apiKey:''/);
+  assert.match(html, /localStorage\.removeItem\(LLM_DEVICE_KEY\)/);
   assert.match(html, /credentials:'omit'/);
+  assert.doesNotMatch(html, /OPENROUTER_API_KEY/);
 });
-
 test('dynamic text has an HTML escaping helper and AI markdown is escaped before rendering', () => {
   assert.match(html, /const escapeHtml=s=>String\(s\?\?''\)\.replace/);
   assert.match(html, /function renderMarkdown\(md\)[\s\S]*?const safe=escapeHtml\(md\|\|''\)/);
@@ -117,8 +118,9 @@ test('dynamic station and community labels are escaped before HTML insertion', (
   assert.ok(html.includes('escapeHtml(e.title)'));
 });
 
-test('API key migration removes legacy persisted key values', () => {
-  assert.ok(html.includes("hasOwnProperty.call(stored,'apiKey')"));
-  assert.ok(html.includes('delete stored.apiKey'));
-  assert.ok(html.includes("sessionLlmApiKey=String(cfg.apiKey||'').trim()"));
+test('legacy browser key storage is cleared and the Worker owns the provider secret', () => {
+  assert.match(html, /localStorage\.removeItem\(LLM_DEVICE_KEY\)/);
+  assert.match(html, /localStorage\.removeItem\(LLM_KEY\)/);
+  assert.match(html, /function saveLlmConfig\(\)\{sessionLlmApiKey='';\}/);
+  assert.doesNotMatch(html, /OPENROUTER_API_KEY/);
 });
