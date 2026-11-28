@@ -101,3 +101,24 @@ test('the main app exposes the expected user-facing sections and live data contr
     assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), 'Missing app control: ' + id);
   }
 });
+
+
+test('external links opened in new tabs use opener isolation', () => {
+  const externalNewTabLinks = [...html.matchAll(/<a\\b(?=[^>]*target=["']_blank["'])[^>]*>/gi)].map((m) => m[0]);
+  for (const link of externalNewTabLinks) {
+    assert.match(link, /rel=["'][^"']*noopener[^"']*["']/i);
+  }
+});
+
+test('dynamic station and community labels are escaped before HTML insertion', () => {
+  assert.match(html, /escapeHtml\\(stationName\\(st,0\\)\\.split\\(', '\\)\\[0\\]\\)/);
+  assert.match(html, /escapeHtml\\(s\\.name\\)/);
+  assert.match(html, /escapeHtml\\(n\\.note\\)/);
+  assert.match(html, /escapeHtml\\(e\\.title\\)/);
+});
+
+test('API key migration removes legacy persisted key values', () => {
+  assert.match(html, /hasOwnProperty\\.call\\(stored,'apiKey'\\)/);
+  assert.match(html, /delete stored\\.apiKey/);
+  assert.match(html, /sessionLlmApiKey=String\\(cfg\\.apiKey\\|\\|''\\)\\.trim\\(\\)/);
+});
