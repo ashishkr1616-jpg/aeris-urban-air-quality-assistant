@@ -95,8 +95,27 @@ export default {
         const status = upstream.status === 429 ? 429 : 502;
         return json({ error: status === 429 ? "AI provider quota or rate limit reached. Please retry later." : "AI provider request failed. Please retry later." }, status, origin);
       }
-      const reply = data?.choices?.[0]?.message?.content;
-      if (typeof reply !== "string" || !reply.trim()) return json({ error: "AI provider returned an empty response." }, 502, origin);
+      // OpenRouter may return an HTTP 200 with a per-choice error (for example,
+      // when a free model has no available provider). Check it before reading content.
+      const choice = data?.choices?.[0];
+      if (data?.error || choice?.error) {
+        const providerCode = Number(choice?.error?.code || data?.error?.code || 0);
+        const status = providerCode === 429 ? 429 : 502;
+        return json({
+          error: status === 429
+            ? "The AI provider is temporarily rate-limited. Please try again shortly."
+            : "The selected AI model is temporarily unavailable. Please try again shortly."
+        }, status, origin);
+      }
+      const content = choice?.message?.content;
+      const reply = typeof content === "string"
+        ? content
+        : Array.isArray(content)
+          ? content.filter(part => part && part.type === "text" && typeof part.text === "string").map(part => part.text).join("\\n")
+          : "";
+      if (!reply.trim()) {
+        return json({ error: "The AI model returned no text. Please retry; the free provider may be temporarily unavailable." }, 502, origin);
+      }
       return json({ reply: reply.trim() }, 200, origin);
     } catch (error) {
       const timedOut = error?.name === "AbortError";
