@@ -4,8 +4,8 @@
   "private": true,
   "description": "Urban Air Quality Assistant - automated quality and regression checks",
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "test:syntax": "node --check tests/quality.test.mjs"
+    "test": "node --test",
+    "test:syntax": "node --check tests/quality.test.mjs && node --check cloudflare-worker/src/index.js && node --check cloudflare-worker/tests/worker.test.mjs"
   },
   "engines": {
     "node": ">=20"
