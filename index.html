@@ -1720,12 +1720,12 @@ function syncLlmUi(){
 $('llmProvider').addEventListener('change',e=>{
  const p=e.target.value,def=PROVIDER_DEFAULTS[p]||PROVIDER_DEFAULTS.gemini;
  sessionLlmApiKey='';
+ $('llmRememberKey').checked=false;
  const cfg={provider:p,model:def.model,endpoint:def.endpoint||'',apiKey:''};
  saveLlmConfig(cfg);
  $('llmModel').value=def.model;
  $('llmEndpoint').value=def.endpoint||'';
  $('llmKey').value='';
- $('llmRememberKey').checked=false;
  try{localStorage.removeItem(LLM_DEVICE_KEY);}catch(_){}
  $('llmEndpointWrap').hidden=p!=='ollama';
  $('llmKeyWrap').hidden=p==='ollama';
@@ -1736,8 +1736,7 @@ $('llmToggleKeyBtn').addEventListener('click',()=>{
  inp.type=show?'text':'password';$('llmToggleKeyBtn').textContent=show?'Hide':'Show';
 });
 $('llmClearBtn').addEventListener('click',()=>{
- const cfg=loadLlmConfig();cfg.apiKey='';saveLlmConfig(cfg);syncLlmUi();
- $('llmRememberKey').checked=false;
+ const cfg=loadLlmConfig();cfg.apiKey='';$('llmRememberKey').checked=false;saveLlmConfig(cfg);syncLlmUi();
  try{localStorage.removeItem(LLM_DEVICE_KEY);}catch(_){}
  $('llmStatusMsg').textContent='API key cleared from this tab and this device.';
 });
