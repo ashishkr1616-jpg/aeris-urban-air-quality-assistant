@@ -111,14 +111,14 @@ test('external links opened in new tabs use opener isolation', () => {
 });
 
 test('dynamic station and community labels are escaped before HTML insertion', () => {
-  assert.match(html, /escapeHtml\\(stationName\\(st,0\\)\\.split\\(', '\\)\\[0\\]\\)/);
-  assert.match(html, /escapeHtml\\(s\\.name\\)/);
-  assert.match(html, /escapeHtml\\(n\\.note\\)/);
-  assert.match(html, /escapeHtml\\(e\\.title\\)/);
+  assert.ok(html.includes('escapeHtml(stationName(st,0).split(\',\')[0])'));
+  assert.ok(html.includes('escapeHtml(s.name)'));
+  assert.ok(html.includes('escapeHtml(n.note)'));
+  assert.ok(html.includes('escapeHtml(e.title)'));
 });
 
 test('API key migration removes legacy persisted key values', () => {
-  assert.match(html, /hasOwnProperty\\.call\\(stored,'apiKey'\\)/);
-  assert.match(html, /delete stored\\.apiKey/);
-  assert.match(html, /sessionLlmApiKey=String\\(cfg\\.apiKey\\|\\|''\\)\\.trim\\(\\)/);
+  assert.ok(html.includes("hasOwnProperty.call(stored,'apiKey')"));
+  assert.ok(html.includes('delete stored.apiKey'));
+  assert.ok(html.includes("sessionLlmApiKey=String(cfg.apiKey||'').trim()"));
 });
