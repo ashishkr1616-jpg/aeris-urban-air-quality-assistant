@@ -17,10 +17,9 @@ A futuristic-feeling, installable static PWA for observed India CPCB air reading
 - **Observed air data:** public CPCB station readings through `api.dharun.dev` (third-party India API).
 - **Geocoding:** Photon / OpenStreetMap, with Nominatim as a fallback.
 - **Road routing:** public OSRM server. Public services have shared capacity and can change availability or usage limits.
-- **AI:** Gemini 3.8 Flash is selected as the free-tier option by default. It requires your own Google AI Studio API key; create one at https://aistudio.google.com/apikey and paste it into AI Copilot. Google free access and quotas can change. OpenRouter's `openrouter/free` router is also available with an OpenRouter key. Groq, OpenAI, Anthropic, and local Ollama options are included.
-- Gemini 503/504 overload responses are retried twice with short backoff; quota errors are identified separately.
-
-Live CPCB, Photon, and OSRM features do not need your AI key. The app does not include, mint, or share API keys. Create your own [Gemini API key](https://aistudio.google.com/apikey) or [OpenRouter key](https://openrouter.ai/settings/keys) and paste it into AI Copilot. The key remains in the active tab's memory and is cleared when the page closes; provider and model preferences are saved locally. When you ask AI, your prompt and the displayed air snapshot are sent to that provider. Review provider privacy terms before use. Static GitHub Pages cannot protect a shared server-side secret.
+- **Shared AI Copilot:** the public site sends prompts to the Cloudflare Worker configured in `PUBLIC_AI_ENDPOINT`. The OpenRouter key is stored as the Worker secret `OPENROUTER_API_KEY`; it is not embedded in the GitHub Pages HTML or sent to visitors' browsers. The Worker currently uses the `openrouter/free` router. Free-model availability, routing, and quotas can change.
+- The Worker restricts the allowed website origin, request size, conversation length, output tokens, and request duration. Durable Object limits are 20 requests per IP per hour and 100 requests globally per rolling 24 hours. These limits reduce abuse but do not guarantee a fixed spend cap. Configure an OpenRouter spending limit and monitor usage.
+- When a visitor uses AI, their prompt and the app's contextual air snapshot are sent to OpenRouter through the Worker. Do not submit sensitive personal information. Provider availability and privacy terms apply.
 
 ## Data integrity and offline use
 
@@ -64,11 +63,11 @@ The suite currently checks:
 - PWA manifest metadata, service-worker lifecycle, and local assets;
 - presence of key user-facing controls.
 
-GitHub Actions runs these checks on pushes and pull requests. A failed check blocks the custom Pages deployment job. These are regression checks, not a substitute for browser-based end-to-end testing, a professional penetration test, a full WCAG audit, or the Hack2Skill evaluator. Third-party CPCB proxy, geocoding, routing, and AI-provider availability must be tested in the target browser and network environment.
+The Cloudflare Worker suite additionally checks CORS enforcement, method and payload validation, missing-secret handling, successful OpenRouter responses, HTTP-200 per-choice provider errors, text-block response variants, sanitized upstream failures, and Durable Object rate limiting. GitHub Actions runs both suites on pushes and pull requests. A failed check blocks the custom Pages deployment job. These are regression checks, not a substitute for browser-based end-to-end testing, a professional penetration test, a full WCAG audit, or the Hack2Skill evaluator. Third-party CPCB proxy, geocoding, routing, and AI-provider availability must be tested in the target browser and network environment.
 
 ## Competition submission notes
 
 - Public source repository: this repository.
 - Deployed project: https://ashishkr1616-jpg.github.io/aeris-urban-air-quality-assistant/
-- The project is a static PWA. Users provide their own AI-provider key in the active browser session; no shared API secret is embedded in the public source.
+- The project is a static PWA with a shared Cloudflare Worker AI backend. The OpenRouter key is stored only as a private Worker secret; no shared API secret is embedded in the public source.
 - AI features are optional. Live CPCB station data and the non-AI application features remain separate from the LLM connection.
