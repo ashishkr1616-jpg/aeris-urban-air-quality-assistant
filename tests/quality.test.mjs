@@ -98,6 +98,6 @@ test('all local PWA assets referenced by the document exist', async () => {
 test('the main app exposes the expected user-facing sections and live data controls', () => {
   for (const id of ['home', 'exposure', 'routes', 'simulator', 'copilot', 'impact', 'community',
     'refreshBtn', 'locateBtn', 'shareBtn', 'exportBtn', 'chatform']) {
-    assert.match(html, new RegExp('id=["']' + id + '["']'));
+    assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), 'Missing app control: ' + id);
   }
 });
