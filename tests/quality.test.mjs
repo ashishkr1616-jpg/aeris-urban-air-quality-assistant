@@ -129,5 +129,5 @@ test('legacy browser key storage is cleared and the Worker owns the provider sec
 test('Copilot and community text inputs have explicit accessible names', () => {
   assert.match(html, /id=["']question["'][^>]*aria-label=["']Ask the air quality assistant a question["']/);
   assert.match(html, /id=["']commNoteInput["'][^>]*aria-label=["']Describe a local clean-air observation or action["']/);
-  assert.match(html, /<label[^>]*>\\s*<input id=["']llmRememberKey["']/);
+  assert.match(html, /<label[^>]*>\s*<input id=["']llmRememberKey["']/);
 });
