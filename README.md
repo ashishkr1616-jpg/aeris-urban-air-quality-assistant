@@ -38,3 +38,37 @@ The package is for the current repository and URL:
 - Site: [ashishkr1616-jpg.github.io/aeris-urban-air-quality-assistant](https://ashishkr1616-jpg.github.io/aeris-urban-air-quality-assistant/)
 
 Extract the ZIP and upload its seven files to the repository root on the existing `main` branch. Keep unrelated repository files. Commit the changes, then wait for the existing GitHub Pages deployment to finish. This ZIP does not publish anything by itself.
+
+
+## Automated quality checks
+
+The repository includes a dependency-free Node.js regression suite.
+
+Run locally with Node.js 20 or newer:
+
+```bash
+npm test
+```
+
+The suite currently checks:
+
+- document language and mobile viewport metadata;
+- the seven primary navigation sections and matching page containers;
+- duplicate HTML IDs;
+- JavaScript syntax in inline script blocks;
+- common accidental API-key/token patterns in the public HTML;
+- session-only LLM key handling and omitted credentials;
+- HTML escaping in the AI Markdown rendering path;
+- absence of `eval`, `new Function`, and `document.write`;
+- accessibility foundations (focus visibility, reduced motion, live regions);
+- PWA manifest metadata, service-worker lifecycle, and local assets;
+- presence of key user-facing controls.
+
+GitHub Actions runs these checks on pushes and pull requests. A failed check blocks the custom Pages deployment job. These are regression checks, not a substitute for browser-based end-to-end testing, a professional penetration test, a full WCAG audit, or the Hack2Skill evaluator. Third-party CPCB proxy, geocoding, routing, and AI-provider availability must be tested in the target browser and network environment.
+
+## Competition submission notes
+
+- Public source repository: this repository.
+- Deployed project: https://ashishkr1616-jpg.github.io/aeris-urban-air-quality-assistant/
+- The project is a static PWA. Users provide their own AI-provider key in the active browser session; no shared API secret is embedded in the public source.
+- AI features are optional. Live CPCB station data and the non-AI application features remain separate from the LLM connection.
