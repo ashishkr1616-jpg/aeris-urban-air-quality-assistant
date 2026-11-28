@@ -1753,7 +1753,6 @@ function buildLiveContextPrompt(){
 }
 
 async function callRealLlm(messages,systemExtra=''){
- const cfg=loadLlmConfig();
  if(!PUBLIC_AI_ENDPOINT)throw new Error('The shared AI backend has not been deployed yet.');
  const systemPrompt=`You are the Aeris AI Copilot — an expert environmental health, air-quality data, and clean-mobility advisor for Indian cities.
 Rules:
@@ -1765,37 +1764,11 @@ Rules:
 
 ${buildLiveContextPrompt()}
 ${systemExtra?'\n'+systemExtra:''}`;
-
- const proxyResponse=await fetchLlm(PUBLIC_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,system:systemPrompt})});
- let proxyData;try{proxyData=await proxyResponse.json();}catch(_){throw new Error('Shared AI backend returned unreadable JSON.');}
- if(!proxyResponse.ok)throw new Error(proxyData?.error||('Shared AI backend HTTP '+proxyResponse.status));
- if(typeof proxyData?.reply!=='string'||!proxyData.reply.trim())throw new Error('Shared AI backend returned an empty response.');
- return proxyData.reply.trim();
- /* Direct browser-to-provider calls are disabled in shared mode. */
- const p=cfg.provider,model=cfg.model.trim(),key=cfg.apiKey.trim();
- if(p==='gemini'){
-  const input=messages.map(m=>`${m.role==='assistant'?'Assistant':'User'}: ${m.content}`).join('\n\n');
-  const res=await fetchLlm('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model,input,system_instruction:systemPrompt,generation_config:{temperature:0.45,max_output_tokens:900},store:false})},2);
-  const data=await readLlmResponse(res,'Gemini');
-  const text=(data?.steps||[]).filter(step=>step?.type==='model_output').flatMap(step=>step.content||[]).filter(part=>part?.type==='text').map(part=>part.text||'').join('').trim();
-  if(!text)throw new Error('Gemini returned an empty response.');
-  return text;
- }
- if(p==='anthropic'){
-  const res=await fetchLlm('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:900,system:systemPrompt,messages:messages.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))})});
-  const data=await readLlmResponse(res,'Anthropic');
-  return (data?.content||[]).map(c=>c.text||'').join('')||'Empty response.';
- }
- // OpenAI-compatible: groq, openrouter, openai, ollama
- const endpoint=p==='ollama'?(cfg.endpoint||'http://localhost:11434/v1/chat/completions').trim():PROVIDER_DEFAULTS[p].endpoint;
- const headers={'Content-Type':'application/json'};
- if(key)headers['Authorization']=`Bearer ${key}`;
- if(p==='openrouter'){headers['HTTP-Referer']=location.href;headers['X-Title']='Aeris Air Intelligence';}
- const res=await fetchLlm(endpoint,{method:'POST',headers,body:JSON.stringify({model,temperature:0.45,max_tokens:900,messages:[{role:'system',content:systemPrompt},...messages]})});
- const data=await readLlmResponse(res,'LLM provider');
- const text=data?.choices?.[0]?.message?.content||'';
- if(!text)throw new Error('LLM returned an empty response.');
- return text;
+ const response=await fetchLlm(PUBLIC_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,system:systemPrompt})});
+ let data;try{data=await response.json();}catch(_){throw new Error('Shared AI backend returned unreadable JSON.');}
+ if(!response.ok)throw new Error(data?.error||('Shared AI backend HTTP '+response.status));
+ if(typeof data?.reply!=='string'||!data.reply.trim())throw new Error('Shared AI backend returned an empty response.');
+ return data.reply.trim();
 }
 
 $('llmTestBtn').addEventListener('click',async()=>{
