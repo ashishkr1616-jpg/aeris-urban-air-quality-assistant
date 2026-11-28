@@ -3,8 +3,10 @@ const MAX_BODY_BYTES = 24_000;
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 5_000;
 const MAX_TOTAL_CHARS = 16_000;
-const RATE_LIMIT = 20;
-const RATE_WINDOW_MS = 60 * 60 * 1000;
+const PER_IP_LIMIT = 20;
+const PER_IP_WINDOW_MS = 60 * 60 * 1000;
+const GLOBAL_DAILY_LIMIT = 100;
+const GLOBAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 function cors(origin) {
   return {
@@ -60,10 +62,12 @@ export default {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const limiterId = env.RATE_LIMITER.idFromName(ip);
-    const limiter = env.RATE_LIMITER.get(limiterId);
-    const limitResponse = await limiter.fetch("https://rate-limit/check");
-    if (limitResponse.status === 429) return json({ error: "Public AI limit reached for this network. Please try again later." }, 429, origin);
+    const ipLimiter = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName("ip:" + ip));
+    const ipLimitResponse = await ipLimiter.fetch(`https://rate-limit/check?limit=${PER_IP_LIMIT}&windowMs=${PER_IP_WINDOW_MS}`);
+    if (ipLimitResponse.status === 429) return json({ error: "This network has reached its hourly AI limit. Please try again later." }, 429, origin);
+    const globalLimiter = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName("global-daily"));
+    const globalLimitResponse = await globalLimiter.fetch(`https://rate-limit/check?limit=${GLOBAL_DAILY_LIMIT}&windowMs=${GLOBAL_WINDOW_MS}`);
+    if (globalLimitResponse.status === 429) return json({ error: "The shared daily AI capacity has been reached. Please try again tomorrow." }, 429, origin);
 
     const model = env.OPENROUTER_MODEL || "openrouter/free";
     const controller = new AbortController();
@@ -107,15 +111,18 @@ export class RateLimiter {
   constructor(state) {
     this.state = state;
   }
-  async fetch() {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const limit = Math.max(1, Math.min(10_000, Number(url.searchParams.get("limit")) || PER_IP_LIMIT));
+    const windowMs = Math.max(60_000, Math.min(7 * 24 * 60 * 60 * 1000, Number(url.searchParams.get("windowMs")) || PER_IP_WINDOW_MS));
     const now = Date.now();
     const result = await this.state.storage.transaction(async txn => {
       const current = await txn.get("window");
-      if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
+      if (!current || now - current.startedAt >= windowMs) {
         await txn.put("window", { startedAt: now, count: 1 });
         return { allowed: true };
       }
-      if (current.count >= RATE_LIMIT) return { allowed: false };
+      if (current.count >= limit) return { allowed: false };
       current.count += 1;
       await txn.put("window", current);
       return { allowed: true };
