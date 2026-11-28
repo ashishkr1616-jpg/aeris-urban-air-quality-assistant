@@ -1658,7 +1658,7 @@ const PROVIDER_DEFAULTS={
  ollama:{model:'llama3.2',endpoint:'http://localhost:11434/v1/chat/completions',needsKey:false}
 };
 
-function loadLlmConfig(){return {provider:'openrouter',model:'openrouter/free',endpoint:'',apiKey:'',rememberKey:false};}
+function loadLlmConfig(){try{localStorage.removeItem(LLM_DEVICE_KEY);localStorage.removeItem(LLM_KEY);}catch(_){}return {provider:'openrouter',model:'openrouter/free',endpoint:'',apiKey:'',rememberKey:false};}
 function saveLlmConfig(){sessionLlmApiKey='';}
 function isLlmReady(cfg=loadLlmConfig()){
  if(PUBLIC_AI_ENDPOINT)return true;
