@@ -105,7 +105,8 @@ test('the main app exposes the expected user-facing sections and live data contr
 
 
 test('external links opened in new tabs use opener isolation', () => {
-  const externalNewTabLinks = [...html.matchAll(/<a\\b(?=[^>]*target=["']_blank["'])[^>]*>/gi)].map((m) => m[0]);
+  const externalNewTabLinks = [...html.matchAll(/<a\b(?=[^>]*target=["']_blank["'])[^>]*>/gi)].map((m) => m[0]);
+  assert.ok(externalNewTabLinks.length > 0, "Expected to validate external links that open in a new tab");
   for (const link of externalNewTabLinks) {
     assert.match(link, /rel=["'][^"']*noopener[^"']*["']/i);
   }
