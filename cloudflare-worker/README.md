@@ -5,7 +5,7 @@ This Worker keeps the OpenRouter key server-side. The GitHub Pages site never re
 ## Security defaults
 
 - Only accepts requests from `https://ashishkr1616-jpg.github.io`.
-- Uses a Cloudflare Durable Object to limit each IP to 20 AI requests per hour.
+- Uses Cloudflare Durable Objects to limit each IP to 20 AI requests per hour and the entire public site to 100 requests per day.
 - Restricts payload size, message count, message length, model choice, output tokens, and request time.
 - Does not log prompts or provider responses.
 - Never returns the upstream provider error body or API key to visitors.
@@ -30,4 +30,4 @@ Set `PUBLIC_AI_ENDPOINT` in the site's `index.html` to the deployed Worker URL e
 
 ## Change limits
 
-Edit `RATE_LIMIT` and `RATE_WINDOW_MS` in `src/index.js`. Current default: 20 requests per IP per hour. Keep an OpenRouter account usage/spend limit enabled too.
+Edit `RATE_LIMIT` and `RATE_WINDOW_MS` in `src/index.js`. Current defaults: 20 requests per IP per hour and 100 requests globally per day. Keep an OpenRouter account usage/spend limit enabled too.
