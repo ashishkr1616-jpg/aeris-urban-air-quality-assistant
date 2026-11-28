@@ -17,12 +17,10 @@ The Worker is public by design, so anonymous users share your OpenRouter account
 1. Create/sign in to a Cloudflare account: https://dash.cloudflare.com/
 2. On your laptop, install Node.js LTS and run:
    `npm install -g wrangler`
-3. In this folder, run `npx wrangler login` and authorize the CLI.
-4. Add the key as a secret (paste it only into the terminal prompt):
-   `npx wrangler secret put OPENROUTER_API_KEY`
-5. Deploy:
-   `npx wrangler deploy`
-6. Copy the deployed `workers.dev` URL shown by Wrangler. Do not add the key to GitHub, source files, screenshots, or chat.
+3. Open PowerShell in the `cloudflare-worker` folder and run `powershell -ExecutionPolicy Bypass -File .\\deploy.ps1`.
+4. Sign in to Cloudflare in the browser when prompted.
+5. When Wrangler asks for `OPENROUTER_API_KEY`, paste your OpenRouter key directly into that terminal prompt. It is saved as a private Worker secret; do not paste it into GitHub, source files, screenshots, or chat.
+6. Copy the deployed `workers.dev` URL shown by Wrangler and send only that URL back so it can be connected to the website.
 
 ## Connect the website
 
