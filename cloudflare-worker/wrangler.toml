@@ -1,0 +1,15 @@
+name = "urban-air-quality-copilot"
+main = "src/index.js"
+compatibility_date = "2026-11-28"
+workers_dev = true
+
+[vars]
+OPENROUTER_MODEL = "openrouter/free"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
