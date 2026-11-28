@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { access } from 'node:fs/promises';
 import vm from 'node:vm';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const manifestText = await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8');
+const serviceWorker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((script) => script.trim());
@@ -66,4 +69,35 @@ test('the installable app shell and service worker are wired up', () => {
   assert.match(html, /rel=["']manifest["']/);
   assert.match(html, /register\(['"]\.\/sw\.js['"]\)/);
   assert.match(html, /<meta[^>]*name=["']theme-color["']/);
+});
+
+
+test('web app manifest is valid JSON and declares install metadata', () => {
+  const manifest = JSON.parse(manifestText);
+  assert.equal(manifest.name, 'Urban Air Quality Assistant');
+  assert.ok(manifest.short_name);
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
+  assert.ok(manifest.start_url);
+  assert.ok(manifest.display);
+});
+
+test('service worker contains an install and fetch lifecycle', () => {
+  assert.match(serviceWorker, /addEventListener\(['"]install['"]/);
+  assert.match(serviceWorker, /addEventListener\(['"]fetch['"]/);
+});
+
+test('all local PWA assets referenced by the document exist', async () => {
+  const localAssets = [...html.matchAll(/(?:src|href)=["']\.\/([^"'?#]+)["']/g)]
+    .map((match) => match[1])
+    .filter((path) => !path.startsWith('http'));
+  for (const asset of new Set(localAssets)) {
+    await assert.doesNotReject(access(new URL('../' + asset, import.meta.url)), 'Missing local asset: ' + asset);
+  }
+});
+
+test('the main app exposes the expected user-facing sections and live data controls', () => {
+  for (const id of ['home', 'exposure', 'routes', 'simulator', 'copilot', 'impact', 'community',
+    'refreshBtn', 'locateBtn', 'shareBtn', 'exportBtn', 'chatform']) {
+    assert.match(html, new RegExp('id=["']' + id + '["']'));
+  }
 });
