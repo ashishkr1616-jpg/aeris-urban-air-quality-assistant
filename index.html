@@ -609,7 +609,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,te
     <button class="secondary" type="button" onclick="ask('Compare my route modes and current endpoint station AQI readings. Explain the limits of the comparison.')">Advise on my commute</button>
   </div>
   <form id="chatform">
-    <input class="field" id="question" placeholder="Ask about observed air readings, routes, or clean-air actions…" autocomplete="off">
+    <input class="field" id="question" aria-label="Ask the air quality assistant a question" placeholder="Ask about observed air readings, routes, or clean-air actions…" autocomplete="off">
    <button class="btn" id="chatSendBtn" type="submit">Send</button>
   </form>
  </div>
@@ -685,7 +685,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,te
   <b>Log a local clean-air observation or action</b>
   <p class="small muted">Saved locally with today's live city AQI &amp; timestamp so RWAs/schools can track local dust, burning, or mobility actions alongside station trends.</p>
   <form id="commLogForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-   <input class="field" id="commNoteInput" style="flex:1 1 260px" placeholder="e.g. Reported uncovered construction dust near metro gate / Organized school carpool" autocomplete="off">
+   <input class="field" id="commNoteInput" aria-label="Describe a local clean-air observation or action" style="flex:1 1 260px" placeholder="e.g. Reported uncovered construction dust near metro gate / Organized school carpool" autocomplete="off">
    <button class="btn" type="submit">Log Observation</button>
   </form>
   <div class="history-list" id="commNotesList"></div>
